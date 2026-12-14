@@ -1,0 +1,1907 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك الأسئلة الأكاديمي | Economics & General Risk</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f3f7fa;
+            --card-bg: #ffffff;
+            --primary: #0f766e;
+            --primary-hover: #115e59;
+            --accent: #f59e0b;
+            --accent-soft: rgba(245, 158, 11, 0.14);
+            --text-main: #102433;
+            --text-muted: #526777;
+            --border: #d9e4ec;
+            --success: #10b981;
+            --success-soft: rgba(16, 185, 129, 0.14);
+            --danger: #ef4444;
+            --danger-soft: rgba(239, 68, 68, 0.14);
+            --shadow: 0 10px 30px rgba(15, 31, 41, 0.06);
+            --shadow-hover: 0 16px 34px rgba(15, 118, 110, 0.15);
+            --radius-xl: 24px;
+            --radius-md: 16px;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #08121b;
+            --card-bg: #101f2d;
+            --primary: #2dd4bf;
+            --primary-hover: #14b8a6;
+            --accent: #fbbf24;
+            --accent-soft: rgba(251, 191, 36, 0.16);
+            --text-main: #edf5fb;
+            --text-muted: #93a8b8;
+            --border: #203445;
+            --success: #34d399;
+            --success-soft: rgba(52, 211, 153, 0.16);
+            --danger: #f87171;
+            --danger-soft: rgba(248, 113, 113, 0.16);
+            --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+            --shadow-hover: 0 18px 36px rgba(45, 212, 191, 0.18);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image:
+                radial-gradient(circle at 88% 8%, rgba(15, 118, 110, 0.09), transparent 28%),
+                radial-gradient(circle at 12% 90%, rgba(245, 158, 11, 0.08), transparent 28%);
+            color: var(--text-main);
+            transition: background-color 0.3s ease, color 0.3s ease;
+            min-height: 100vh;
+            padding-bottom: 45px;
+        }
+
+        /* Top Prayer / Dua Bar */
+        .top-bar {
+            background: linear-gradient(125deg, #0b3f46, var(--primary));
+            color: #ffffff;
+            text-align: center;
+            padding: 11px 16px;
+            font-size: 0.98rem;
+            font-weight: 900;
+            letter-spacing: 0.2px;
+            box-shadow: 0 4px 16px rgba(15, 118, 110, 0.22);
+        }
+
+        .container {
+            max-width: 1040px;
+            margin: 0 auto;
+            padding: 20px 16px;
+        }
+
+        /* Sticky / Top Header Card with Pinned Dark Mode Button */
+        .header-card {
+            position: sticky;
+            top: 10px;
+            z-index: 100;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 16px 20px;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            backdrop-filter: blur(12px);
+        }
+
+        .brand-info {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 15px;
+            background: linear-gradient(135deg, var(--primary), #0b3f46);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.55rem;
+            border: 2px solid var(--accent);
+            flex-shrink: 0;
+        }
+
+        .brand-title {
+            font-size: 1.22rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .brand-sub {
+            font-size: 0.81rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            flex-wrap: wrap;
+        }
+
+        .pinned-theme-btn {
+            background: var(--accent-soft);
+            border: 1.5px solid rgba(245, 158, 11, 0.55);
+            color: #d97706;
+            padding: 9px 15px;
+            border-radius: 13px;
+            font-weight: 900;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        [data-theme="dark"] .pinned-theme-btn {
+            color: var(--accent);
+        }
+
+        .pinned-theme-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.2);
+        }
+
+        /* Main Card */
+        .main-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 26px 22px;
+            box-shadow: var(--shadow);
+        }
+
+        /* ==================== SUBJECT & MODE SELECTION SCREENS ==================== */
+        .entry-wrapper {
+            min-height: 52vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 18px 10px;
+        }
+
+        .entry-heading {
+            font-size: 1.35rem;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .entry-sub {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 28px;
+        }
+
+        .entry-buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 650px;
+        }
+
+        .entry-big-btn {
+            background: var(--bg-color);
+            border: 2px solid var(--border);
+            border-radius: 22px;
+            padding: 32px 22px;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            color: var(--text-main);
+            box-shadow: var(--shadow);
+        }
+
+        .entry-big-btn:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .entry-big-btn.primary-card-btn {
+            background: linear-gradient(135deg, #0b3f46, var(--primary));
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .entry-big-btn.primary-card-btn .entry-btn-desc {
+            color: rgba(255, 255, 255, 0.88);
+        }
+
+        .entry-big-btn.accent-card-btn {
+            border-color: rgba(245, 158, 11, 0.65);
+            background: linear-gradient(135deg, var(--card-bg), var(--accent-soft));
+        }
+
+        .entry-btn-icon {
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+
+        .entry-btn-title {
+            font-size: 1.3rem;
+            font-weight: 900;
+        }
+
+        .entry-btn-desc {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        /* ==================== TRAINING MODE (CENTERED STACK) ==================== */
+        .training-center-box {
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 15px 10px;
+        }
+
+        .training-stack {
+            width: 100%;
+            max-width: 440px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .training-item-btn {
+            width: 100%;
+            background: var(--bg-color);
+            border: 2px solid var(--border);
+            border-radius: 18px;
+            padding: 20px 22px;
+            font-size: 1.12rem;
+            font-weight: 900;
+            color: var(--text-main);
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .training-item-btn:hover {
+            border-color: var(--primary);
+            background: var(--card-bg);
+            color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        /* Shared Buttons & Controls */
+        .pill-btn {
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 9px 15px;
+            border-radius: 13px;
+            font-weight: 800;
+            font-size: 0.84rem;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+        }
+
+        .pill-btn:hover {
+            border-color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .action-btn {
+            background: linear-gradient(135deg, var(--primary), var(--primary-hover));
+            color: #ffffff;
+            border: none;
+            padding: 11px 20px;
+            border-radius: 13px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .action-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(15, 118, 110, 0.24);
+        }
+
+        /* Stats Banner in Quiz Mode */
+        .stats-banner {
+            background: linear-gradient(125deg, #0b3f46, var(--primary));
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 18px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .stats-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .stat-chip {
+            background: rgba(255, 255, 255, 0.13);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 8px 14px;
+            border-radius: 14px;
+            text-align: center;
+            min-width: 85px;
+        }
+
+        .stat-chip .val {
+            font-size: 1.08rem;
+            font-weight: 900;
+            color: #fbbf24;
+            display: block;
+        }
+
+        .stat-chip .lbl {
+            font-size: 0.72rem;
+            opacity: 0.92;
+        }
+
+        .topic-btn {
+            background: var(--bg-color);
+            border: 2px solid var(--border);
+            color: var(--text-main);
+            padding: 8px 14px;
+            border-radius: 12px;
+            font-weight: 800;
+            font-size: 0.83rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .topic-btn.active {
+            background: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        .settings-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            padding: 14px 16px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .select-input {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            padding: 9px 13px;
+            border-radius: 11px;
+            font-size: 0.88rem;
+            font-weight: 700;
+            outline: none;
+            cursor: pointer;
+        }
+
+        .modes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+            gap: 14px;
+        }
+
+        .mode-card {
+            background: var(--bg-color);
+            border: 2px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            text-align: right;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            color: var(--text-main);
+        }
+
+        .mode-card:hover {
+            border-color: var(--primary);
+            background: var(--card-bg);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-hover);
+        }
+
+        .mode-card.accent {
+            border-color: rgba(245, 158, 11, 0.55);
+            background: var(--accent-soft);
+        }
+
+        .mode-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 1rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .mode-card.accent .mode-title { color: #d97706; }
+        [data-theme="dark"] .mode-card.accent .mode-title { color: var(--accent); }
+
+        .mode-desc {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        /* Live Session HUD */
+        .session-hud {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+
+        .hud-box {
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .hud-lbl { font-size: 0.74rem; color: var(--text-muted); font-weight: 700; }
+        .hud-val { font-size: 1.15rem; font-weight: 900; color: var(--primary); margin-top: 2px; font-variant-numeric: tabular-nums; }
+
+        .hud-box.warn {
+            border-color: var(--danger);
+            background: var(--danger-soft);
+            animation: pulseWarn 0.75s infinite alternate;
+        }
+        .hud-box.warn .hud-val { color: var(--danger); }
+
+        @keyframes pulseWarn {
+            from { transform: scale(1); }
+            to { transform: scale(1.03); }
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            overflow: hidden;
+            margin-bottom: 18px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--accent), var(--primary));
+            transition: width 0.35s ease;
+        }
+
+        .question-box {
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .q-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .q-tag {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+        }
+
+        .q-text {
+            font-size: 1.12rem;
+            font-weight: 800;
+            line-height: 1.65;
+            margin-bottom: 18px;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .options-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .opt-btn {
+            width: 100%;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 13px 16px;
+            color: var(--text-main);
+            font-size: 0.96rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            direction: ltr;
+            text-align: left;
+            transition: all 0.2s ease;
+        }
+
+        .opt-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .opt-btn:disabled { cursor: default; }
+
+        .opt-badge {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .opt-btn.selected {
+            border-color: var(--primary);
+            background: rgba(15, 118, 110, 0.12);
+        }
+
+        .opt-btn.correct {
+            border-color: var(--success) !important;
+            background: var(--success-soft) !important;
+        }
+        .opt-btn.correct .opt-badge {
+            background: var(--success);
+            color: #fff;
+            border-color: var(--success);
+        }
+
+        .opt-btn.wrong {
+            border-color: var(--danger) !important;
+            background: var(--danger-soft) !important;
+        }
+        .opt-btn.wrong .opt-badge {
+            background: var(--danger);
+            color: #fff;
+            border-color: var(--danger);
+        }
+
+        .opt-btn.eliminated {
+            opacity: 0.32;
+            text-decoration: line-through;
+        }
+
+        .feedback-panel {
+            margin-top: 16px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 14px 16px;
+        }
+
+        .feedback-panel.ok { border-right: 5px solid var(--success); }
+        .feedback-panel.bad { border-right: 5px solid var(--danger); }
+
+        .controls-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        /* Results View */
+        .results-hero {
+            text-align: center;
+            background: linear-gradient(135deg, var(--bg-color), var(--accent-soft));
+            border: 1px solid var(--border);
+            border-radius: 22px;
+            padding: 24px 16px;
+            margin-bottom: 20px;
+        }
+
+        .score-ring {
+            width: 112px;
+            height: 112px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            background: linear-gradient(135deg, var(--primary), #0b3f46);
+            color: #ffffff;
+            border: 4px solid var(--accent);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .metrics-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .metric-box {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+        }
+
+        .review-card {
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+
+        .review-card.ok { border-right: 5px solid var(--success); }
+        .review-card.bad { border-right: 5px solid var(--danger); }
+
+        /* Essay & Bank Browser Cards */
+        .essay-card {
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
+
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 12px;
+            font-size: 0.88rem;
+            direction: ltr;
+            text-align: left;
+            background: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .comp-table th, .comp-table td {
+            border: 1px solid var(--border);
+            padding: 10px 12px;
+        }
+
+        .comp-table th {
+            background: var(--primary);
+            color: #ffffff;
+            font-weight: 800;
+        }
+
+        .hidden { display: none !important; }
+
+        @media (max-width: 700px) {
+            .container { padding: 14px 10px; }
+            .header-card, .main-card { padding: 16px; border-radius: 18px; }
+            .q-text { font-size: 1.02rem; }
+            .entry-big-btn { padding: 26px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        🤍 دعوة حلوة يا رجالة 🤍
+    </div>
+
+    <div class="container">
+        <!-- TOP HEADER CARD (PINNED WITH DARK MODE BUTTON) -->
+        <div class="header-card">
+            <div class="brand-info">
+                <div class="brand-icon">📚</div>
+                <div>
+                    <div class="brand-title" id="headerTitle">منصة بنوك الأسئلة والمراجعة النهائية</div>
+                    <div class="brand-sub" id="headerSub">إعداد: Ziad Alshora • اختر المادة للبدء</div>
+                </div>
+            </div>
+            <div class="header-controls">
+                <button class="pill-btn hidden" id="changeSubjectBtn" onclick="goToSubjectSelect()">🔄 تغيير المادة</button>
+                <button class="pinned-theme-btn" id="topThemeBtn" onclick="toggleTheme()">
+                    <span id="topThemeIcon">🌙</span>
+                    <span id="topThemeText">الوضع الليلي</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- MAIN CONTENT CARD -->
+        <div class="main-card">
+
+            <!-- ==================== VIEW 0: SUBJECT SELECTION (2 SUBJECTS) ==================== -->
+            <div id="subjectView" class="entry-wrapper">
+                <div class="entry-heading">اختر المادة الدراسية</div>
+                <div class="entry-sub">حدد المادة التي تريد المراجعة أو التدريب عليها</div>
+
+                <div class="entry-buttons-grid">
+                    <button class="entry-big-btn primary-card-btn" onclick="selectSubject('economics')">
+                        <span class="entry-btn-icon">📈</span>
+                        <span class="entry-btn-title">الاقتصاد (Economics)</span>
+                        <span class="entry-btn-desc">161 سؤال MCQ وصح/خطأ + الأسئلة المقالية والمسائل</span>
+                    </button>
+
+                    <button class="entry-big-btn accent-card-btn" onclick="selectSubject('general_risk')">
+                        <span class="entry-btn-icon">🛡️</span>
+                        <span class="entry-btn-title">جينيرال ريسك (General Risk)</span>
+                        <span class="entry-btn-desc">لسه الدكتورة منزلتش البنك</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==================== VIEW 1: MODE SELECTION (QUIZ vs TRAINING) ==================== -->
+            <div id="entryView" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
+                    <span style="font-weight: 900; color: var(--primary); font-size: 1rem;" id="activeSubjectBadge">📘 المادة المختارة</span>
+                    <button class="pill-btn" onclick="goToSubjectSelect()">← تغيير المادة</button>
+                </div>
+
+                <div class="entry-wrapper" style="min-height: 46vh;">
+                    <div class="entry-heading">اختر الوضع الذي تريد البدء به</div>
+                    <div class="entry-sub" id="entrySubjectDesc">بنك الأسئلة الكامل</div>
+
+                    <div class="entry-buttons-grid">
+                        <button class="entry-big-btn primary-card-btn" onclick="openQuizLobby()">
+                            <span class="entry-btn-icon">🎯</span>
+                            <span class="entry-btn-title">وضع الكويز</span>
+                            <span class="entry-btn-desc">اختبارات شاملة وتقييم فوري وتقرير درجات</span>
+                        </button>
+
+                        <button class="entry-big-btn accent-card-btn" onclick="openTrainingMode()">
+                            <span class="entry-btn-icon">📚</span>
+                            <span class="entry-btn-title">وضع التدريب</span>
+                            <span class="entry-btn-desc">مقالي أو مسائل • استعراض أسئلة MCQ</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== VIEW 1B: EMPTY SUBJECT PLACEHOLDER (GENERAL RISK) ==================== -->
+            <div id="emptySubjectView" class="hidden">
+                <div class="entry-wrapper" style="min-height: 46vh;">
+                    <div style="font-size: 3rem; margin-bottom: 10px;">🛡️</div>
+                    <div class="entry-heading">جينيرال ريسك (General Risk)</div>
+                    <div class="entry-sub" style="max-width: 460px; line-height: 1.7;">
+                        بنك أسئلة مادة <strong>General Risk</strong> لسه الدكتورة منزلتش الأسئلة، وأول ما تنزل هتتضاف هنا على طول!
+                    </div>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
+                        <button class="action-btn" onclick="selectSubject('economics')">📈 الانتقال لبنك الاقتصاد</button>
+                        <button class="pill-btn" onclick="goToSubjectSelect()">← رجوع لاختيار المادة</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== VIEW 2: TRAINING MODE ==================== -->
+            <div id="trainingView" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                    <span style="font-weight: 900; color: var(--primary); font-size: 1.05rem;">📚 وضع التدريب</span>
+                    <button class="pill-btn" onclick="backToModeSelect()">← رجوع</button>
+                </div>
+
+                <div class="training-center-box">
+                    <div class="training-stack">
+                        <button class="training-item-btn" onclick="openEssaySection()">
+                            <span>✍️</span>
+                            <span>مقالي أو مسائل</span>
+                        </button>
+
+                        <button class="training-item-btn" onclick="openBankBrowser()">
+                            <span>📖</span>
+                            <span>أسئلة MCQ (استعراض البنك)</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ==================== VIEW 3: QUIZ MODE LOBBY (NO TOPIC FILTERS, NO PER-Q TIMER) ==================== -->
+            <div id="quizLobbyView" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+                    <span style="font-weight: 900; color: var(--primary); font-size: 1.08rem;">🎯 وضع الكويز — جميع أسئلة المادة</span>
+                    <button class="pill-btn" onclick="backToModeSelect()">← رجوع</button>
+                </div>
+
+                <div class="stats-banner">
+                    <div>
+                        <div style="font-size: 1.1rem; font-weight: 900;" id="quizBannerTitle">🤖 بنك أسئلة الاقتصاد</div>
+                        <div style="font-size: 0.82rem; opacity: 0.92;">إجمالي الأسئلة المتاحة دفعة واحدة: <strong id="totalQsBadge">161</strong> سؤال</div>
+                    </div>
+                    <div class="stats-grid">
+                        <div class="stat-chip">
+                            <span class="val" id="statSolved">0</span>
+                            <span class="lbl">سؤال محلول</span>
+                        </div>
+                        <div class="stat-chip">
+                            <span class="val" id="statAcc">0%</span>
+                            <span class="lbl">نسبة الدقة</span>
+                        </div>
+                        <div class="stat-chip">
+                            <span class="val" id="statAvg">0ث</span>
+                            <span class="lbl">متوسط الوقت</span>
+                        </div>
+                        <div class="stat-chip">
+                            <span class="val" id="statWrong">0</span>
+                            <span class="lbl">أخطاء للمراجعة</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-row">
+                    <div style="display: flex; align-items: center; gap: 10px; flex: 1; min-width: 220px;">
+                        <label style="font-weight: 800; font-size: 0.9rem; white-space: nowrap;">📊 عدد الأسئلة في الكويز:</label>
+                        <select id="qLimitSelect" class="select-input" style="flex: 1;">
+                            <option value="10">10 أسئلة (كويز سريع)</option>
+                            <option value="25" selected>25 سؤال (كويز متوسط)</option>
+                            <option value="50">50 سؤال (مراجعة مكثفة)</option>
+                            <option value="all">جميع الأسئلة مرة واحدة (161 سؤال)</option>
+                        </select>
+                    </div>
+                    <label style="display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.88rem; cursor: pointer;">
+                        <input type="checkbox" id="shuffleCheck" checked style="width: 18px; height: 18px; accent-color: var(--primary);">
+                        🔀 ترتيب عشوائي للأسئلة
+                    </label>
+                </div>
+
+                <div style="font-weight: 900; color: var(--primary); font-size: 0.96rem; margin-bottom: 12px;">
+                    اختر نظام الكويز للبدء:
+                </div>
+
+                <div class="modes-grid">
+                    <button class="mode-card" onclick="startSession('training')">
+                        <div class="mode-title"><span>🎓 كويز تفاعلي بتصحيح فوري</span><span>←</span></div>
+                        <div class="mode-desc">بدون ضغط وقت؛ يعرض الإجابة الصحيحة فوراً مع حساب استغرقت كام ثانية في كل سؤال.</div>
+                    </button>
+
+                    <button class="mode-card accent" onclick="startSession('timed_exam')">
+                        <div class="mode-title"><span>📝 امتحان شامل بوقت كلي</span><span>←</span></div>
+                        <div class="mode-desc">محاكاة امتحان الفاينل بوقت إجمالي وتقرير درجات وتحليل زمني مفصل في النهاية.</div>
+                    </button>
+
+                    <button class="mode-card accent" onclick="startSession('speed_blitz')">
+                        <div class="mode-title"><span>⚡ تحدي السرعة (60 ثانية)</span><span>←</span></div>
+                        <div class="mode-desc">جاوب على أكبر عدد ممكن من الأسئلة خلال 60 ثانية وحقق أعلى سلسلة إجابات صحيحة!</div>
+                    </button>
+
+                    <button class="mode-card" onclick="startSession('wrong_review')">
+                        <div class="mode-title"><span>🔁 كويز على أخطائي (<span id="wrongModeBadge">0</span>)</span><span>←</span></div>
+                        <div class="mode-desc">يعرض الأسئلة التي أخطأت فيها سابقاً فقط حتى تتقنها بنسبة 100%.</div>
+                    </button>
+                </div>
+            </div>
+
+            <!-- ==================== VIEW 4: ACTIVE QUIZ SESSION ==================== -->
+            <div id="sessionView" class="hidden">
+                <div class="session-hud">
+                    <div class="hud-box">
+                        <div class="hud-lbl">📌 السؤال</div>
+                        <div class="hud-val" id="hudProgress">1 / 25</div>
+                    </div>
+                    <div class="hud-box" id="hudQTimerBox">
+                        <div class="hud-lbl">⏱️ وقت السؤال</div>
+                        <div class="hud-val" id="hudQTimerVal">00:00</div>
+                    </div>
+                    <div class="hud-box" id="hudTotalTimerBox">
+                        <div class="hud-lbl" id="hudTotalTimerLbl">⏳ زمن الجلسة</div>
+                        <div class="hud-val" id="hudTotalTimerVal">00:00</div>
+                    </div>
+                    <div class="hud-box">
+                        <div class="hud-lbl">🔥 سلسلة الصح</div>
+                        <div class="hud-val" id="hudStreak">0</div>
+                    </div>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressBar"></div>
+                </div>
+
+                <div class="question-box">
+                    <div class="q-meta">
+                        <span class="q-tag" id="qSubjectTag">Economics</span>
+                        <span class="q-tag" id="qTypeTag" style="color: var(--accent);">MCQ</span>
+                    </div>
+
+                    <div class="q-text" id="qTextDisplay">Question text...</div>
+
+                    <div class="options-stack" id="optionsContainer"></div>
+
+                    <div class="feedback-panel hidden" id="feedbackPanel">
+                        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+                            <strong id="feedbackTitle"></strong>
+                            <span id="feedbackTime" style="font-size: 0.82rem; font-weight: 800; color: var(--primary); background: var(--bg-color); padding: 3px 10px; border-radius: 999px;"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="controls-footer">
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="pill-btn" id="hintBtn" onclick="useHint()">💡 حذف إجابة خاطئة</button>
+                        <button class="pill-btn" onclick="endSessionEarly()" style="color: var(--danger);">⏹️ إنهاء وعرض النتيجة</button>
+                    </div>
+                    <button class="action-btn" id="nextBtn" onclick="nextQuestion()">السؤال التالي ⏭️</button>
+                </div>
+            </div>
+
+            <!-- ==================== VIEW 5: RESULTS REPORT ==================== -->
+            <div id="resultsView" class="hidden">
+                <div class="results-hero">
+                    <div class="score-ring">
+                        <span style="font-size: 1.65rem; font-weight: 900;" id="resPercent">0%</span>
+                        <span style="font-size: 0.74rem;" id="resFraction">0 / 0</span>
+                    </div>
+                    <h3 id="resTitle" style="color: var(--primary); font-size: 1.25rem; margin-bottom: 4px;">النتيجة النهائية</h3>
+                    <p id="resSub" style="font-size: 0.88rem; color: var(--text-muted);"></p>
+
+                    <div class="metrics-row">
+                        <div class="metric-box">
+                            <div style="font-size: 0.76rem; color: var(--text-muted);">✅ صحيحة</div>
+                            <div style="font-size: 1.18rem; font-weight: 900; color: var(--success);" id="resCorrect">0</div>
+                        </div>
+                        <div class="metric-box">
+                            <div style="font-size: 0.76rem; color: var(--text-muted);">❌ خاطئة</div>
+                            <div style="font-size: 1.18rem; font-weight: 900; color: var(--danger);" id="resWrong">0</div>
+                        </div>
+                        <div class="metric-box">
+                            <div style="font-size: 0.76rem; color: var(--text-muted);">⏱️ الوقت الكلي</div>
+                            <div style="font-size: 1.18rem; font-weight: 900; color: var(--primary);" id="resTotalTime">00:00</div>
+                        </div>
+                        <div class="metric-box">
+                            <div style="font-size: 0.76rem; color: var(--text-muted);">⚡ متوسط السؤال</div>
+                            <div style="font-size: 1.18rem; font-weight: 900; color: var(--accent);" id="resAvgTime">0 ث</div>
+                        </div>
+                    </div>
+
+                    <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
+                        <button class="action-btn" onclick="openQuizLobby()">🔄 كويز جديد</button>
+                        <button class="action-btn" id="retryWrongBtn" onclick="retrySessionWrongs()" style="background: linear-gradient(135deg, #ef4444, #dc2626);">🔁 أعد أخطاء الجلسة</button>
+                        <button class="pill-btn" onclick="backToModeSelect()">← رجوع</button>
+                    </div>
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+                    <span style="font-weight: 900; color: var(--primary);">📋 مراجعة الإجابات والوقت المستغرق:</span>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="topic-btn active" id="fltAll" onclick="filterReview('all')">الكل</button>
+                        <button class="topic-btn" id="fltWrong" onclick="filterReview('wrong')">❌ الخاطئة فقط</button>
+                        <button class="topic-btn" id="fltCorrect" onclick="filterReview('correct')">✅ الصحيحة فقط</button>
+                    </div>
+                </div>
+
+                <div id="reviewListContainer"></div>
+            </div>
+
+            <!-- ==================== VIEW 6: MCQ BANK BROWSER ==================== -->
+            <div id="browserView" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+                    <h3 style="color: var(--primary); font-size: 1.08rem;" id="browserTitle">📖 أسئلة MCQ (استعراض البنك)</h3>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="pill-btn" onclick="toggleAllBrowserAns(true)">👁️ إظهار كل الإجابات</button>
+                        <button class="pill-btn" onclick="toggleAllBrowserAns(false)">🙈 إخفاء الكل</button>
+                        <button class="action-btn" onclick="openTrainingMode()" style="padding: 8px 14px;">← رجوع للتدريب</button>
+                    </div>
+                </div>
+                <div id="browserListContainer"></div>
+            </div>
+
+            <!-- ==================== VIEW 7: ESSAY & CALCULATION QUESTIONS ==================== -->
+            <div id="essayView" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
+                    <h3 style="color: var(--primary); font-size: 1.08rem;">✍️ مقالي أو مسائل (4 أسئلة)</h3>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="pill-btn" onclick="toggleAllEssays(true)">👁️ إظهار كل الحلول</button>
+                        <button class="pill-btn" onclick="toggleAllEssays(false)">🙈 إخفاء الحلول</button>
+                        <button class="action-btn" onclick="openTrainingMode()" style="padding: 8px 14px;">← رجوع للتدريب</button>
+                    </div>
+                </div>
+                <div id="essayListContainer"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        /* =========================================================================
+           1. ECONOMICS QUESTION BANK (ALL 161 QUESTIONS)
+           ========================================================================= */
+        const economicsMCQ = [
+            { id: 1, q: "A point located directly on a Production Possibilities Frontier represents a production combination that is:", opts: ["Impossible", "Impossible because some resources are unused", "Possible and efficient because all resources are fully utilized", "Possible but inefficient"], ans: 2 },
+            { id: 2, q: "A point below the PPF is impossible because the economy does not have enough resources.", opts: ["False", "True"], ans: 0 },
+            { id: 3, q: "A point above the PPF is not possible given the available resources and technology.", opts: ["False", "True"], ans: 1 },
+            { id: 4, q: "An economy produces 100 computers and 3,000 tons of wheat. Each computer requires 100 labor hours and each ton of wheat requires 10 labor hours. How many labor hours are required?", opts: ["30000", "35000", "40000", "50000"], ans: 2 },
+            { id: 5, q: "Rational decision-makers adjust their actions when costs or benefits change, demonstrating that people respond to incentives.", opts: ["False", "True"], ans: 1 },
+            { id: 6, q: "Which of the following is a microeconomic topic?", opts: ["Economic growth", "National inflation", "National unemployment", "The demand for smartphones"], ans: 3 },
+            { id: 7, q: "Macroeconomics studies the economy as a whole.", opts: ["False", "True"], ans: 1 },
+            { id: 8, q: "Microeconomics and macroeconomics are completely unrelated fields.", opts: ["False", "True"], ans: 0 },
+            { id: 9, q: "If a production point is inside (below) the PPF, which of the following best explains why it is inefficient?", opts: ["Some available resources are underutilized", "The combination is technologically impossible", "The economy does not have enough resources", "The economy is using more resources than available"], ans: 0 },
+            { id: 10, q: "When government increases cigarette taxes and teen smoking declines, which economic principle is demonstrated?", opts: ["People face tradeoffs.", "Rational people respond to incentives.", "The cost of something is what you give up to get it.", "Trade can make everyone better off."], ans: 1 },
+            { id: 11, q: "In the Circular-Flow Diagram, households act as buyers in the market for factors of production.", opts: ["False", "True"], ans: 0 },
+            { id: 12, q: "Microeconomics focuses on the economy as a whole.", opts: ["False", "True"], ans: 0 },
+            { id: 13, q: "Every point located on the PPF is possible and efficient.", opts: ["False", "True"], ans: 1 },
+            { id: 14, q: "A point located below the PPF represents a production combination that is:", opts: ["Above the economy's production capacity", "Impossible", "Possible and always efficient", "Possible but inefficient because some resources are underutilized"], ans: 3 },
+            { id: 15, q: "A point located above the PPF represents a production combination that is:", opts: ["Not possible given the available resources and technology", "Possible and efficient", "Possible but inefficient", "Possible if some resources are underutilized"], ans: 0 },
+            { id: 16, q: "Economic models must include every real-world detail to produce useful insights.", opts: ["False", "True"], ans: 0 },
+            { id: 17, q: "How do individuals and countries benefit from trade and specialization?", opts: ["By attempting to become completely self-sufficient.", "By forcing one nation to lose so the other nation can win.", "By getting better export prices and buying imports more cheaply than home production costs.", "By reducing the variety of consumer goods available in domestic markets."], ans: 2 },
+            { id: 18, q: "Which of the following best describes the core definition of Economics?", opts: ["The study of financial markets and banking systems only.", "The study of government laws and regulations.", "The study of how society manages its scarce resources.", "The study of how to eliminate human wants completely."], ans: 2 },
+            { id: 19, q: "An economy has 50,000 labor hours available per month. If producing one ton of wheat requires 10 labor hours, what is the maximum amount of wheat it can produce?", opts: ["4000 tons", "1000 tons", "5000 tons", "500 tons"], ans: 2 },
+            { id: 20, q: "Trade between countries is a zero-sum game where one nation wins only if another nation loses.", opts: ["False", "True"], ans: 0 },
+            { id: 21, q: "What constitutes the opportunity cost of attending college for a year?", opts: ["Both explicit monetary costs (tuition, books) and foregone wages from work.", "Only the cost of textbooks and school supplies.", "Only the tuition and fees paid to the university."], ans: 0 },
+            { id: 22, q: "In the goods and services market of the circular-flow model, revenue flows from households to firms in exchange for completed goods.", opts: ["False", "True"], ans: 1 },
+            { id: 23, q: "An economy has 50,000 labor hours available per month and produces only computers and wheat. If producing one computer requires 100 labor hours, what is the maximum number of computers the economy can produce?", opts: ["100 computers", "50 computers", "5000 computers", "500 computers"], ans: 3 },
+            { id: 24, q: "Choosing between devoting national resources to national defense versus consumer goods represents a societal tradeoff.", opts: ["False", "True"], ans: 1 },
+            { id: 25, q: "The price of a specific product is usually a macroeconomic issue.", opts: ["False", "True"], ans: 0 },
+            { id: 26, q: "What does the Production Possibilities Frontier (PPF) show?", opts: ["The amount of money firms have in the economy", "The combinations of two goods an economy can possibly produce given its available resources and technology", "The income earned by households", "The prices of goods in a market"], ans: 1 },
+            { id: 27, q: "The Production Possibilities Frontier shows combinations of two goods that an economy can possibly produce given its available resources and technology.", opts: ["False", "True"], ans: 1 },
+            { id: 28, q: "If an economy has 50,000 labor hours and a production combination requires only 40,000 labor hours, the combination is:", opts: ["Above the PPF", "Impossible", "Possible and necessarily on the PPF", "Possible but inefficient"], ans: 3 },
+            { id: 29, q: "Macroeconomics mainly studies:", opts: ["A single firm", "Individual consumers", "One specific product", "The economy as a whole"], ans: 3 },
+            { id: 30, q: "Which statement best describes the relationship between microeconomics and macroeconomics?", opts: ["Both study exactly the same issues", "Macroeconomics studies only businesses", "Microeconomics studies individual economic units, while macroeconomics studies the economy as a whole"], ans: 2 },
+            { id: 31, q: "Why do economists make assumptions when building economic models?", opts: ["Because assumptions make models 100% accurate in every detail.", "Because the real world never changes.", "To avoid using mathematical equations and data analysis.", "To simplify a complex world and make fundamental concepts easier to understand."], ans: 3 },
+            { id: 32, q: "A road map is an example of a model because it simplifies physical reality to provide actionable navigational insights.", opts: ["False", "True"], ans: 1 },
+            { id: 33, q: "Ceteris paribus means:", opts: ["All prices are zero", "Other things being constant", "Producers maximize taxes", "Supply is fixed"], ans: 1 },
+            { id: 34, q: "Which statement correctly summarizes the meaning of a PPF?", opts: ["It shows combinations of two goods that can be produced with available resources and technology", "It shows only combinations that are impossible to produce", "It shows only the maximum amount of one good that can be sold in a market", "It shows the level of household income in an economy"], ans: 0 },
+            { id: 35, q: "When an economist acts as a \"policy advisor,\" their primary goal is to objectively explain economic events without offering recommendations.", opts: ["False", "True"], ans: 0 },
+            { id: 36, q: "The opportunity cost of a decision includes both direct monetary expenditures and foregone benefits, such as lost wages.", opts: ["False", "True"], ans: 1 },
+            { id: 37, q: "Economics studies how individuals and societies make choices under conditions of limited resources.", opts: ["False", "True"], ans: 1 },
+            { id: 38, q: "A point below the PPF can be inefficient because the economy could produce more of at least one good without sacrificing the other good.", opts: ["False", "True"], ans: 1 },
+            { id: 39, q: "Economics is defined as the study of how society manages its unlimited resources to satisfy scarce human wants.", opts: ["False", "True"], ans: 0 },
+            { id: 40, q: "Economics is primarily concerned with:", opts: ["Eliminating all consumer needs", "Making choices under scarcity", "Studying only financial markets", "Unlimited resources"], ans: 1 },
+            { id: 41, q: "A point above the PPF can be achieved simply by using existing resources more efficiently.", opts: ["False", "True"], ans: 0 },
+            { id: 42, q: "When an economist acts as a \"scientist\", what is their primary objective?", opts: ["To explain how the economic world works through objective observation and analysis.", "To manage business operations and maximize corporate profits.", "To recommend government policies to fix social issues.", "To set tax rates for the central bank."], ans: 0 },
+            { id: 43, q: "A shortage occurs when quantity demanded is greater than quantity supplied.", opts: ["False", "True"], ans: 1 },
+            { id: 44, q: "For a normal good, an increase in consumer income generally:", opts: ["Causes movement down the same demand curve", "Decreases demand", "Has no possible effect on demand", "Increases demand"], ans: 3 },
+            { id: 45, q: "If Ahmed demands 8 units and Nora demands 16 units at the same price, market demand is:", opts: ["128 units", "16 units", "24 units", "8 units"], ans: 2 },
+            { id: 46, q: "A market shortage occurs when:", opts: ["Producers have excess inventory", "Quantity demanded exceeds quantity supplied", "Quantity supplied exceeds quantity demanded", "Supply equals demand"], ans: 1 },
+            { id: 47, q: "When analyzing a demand change, it is useful to identify the event, determine its direction, and draw the new demand curve.", opts: ["False", "True"], ans: 1 },
+            { id: 48, q: "Supply represents the quantity of a good that producers are willing and able to sell at a given price.", opts: ["False", "True"], ans: 1 },
+            { id: 49, q: "A change in demand and a change in quantity demanded mean exactly the same thing.", opts: ["False", "True"], ans: 0 },
+            { id: 50, q: "A market surplus occurs when:", opts: ["Consumers buy all available products", "Demand equals supply", "Quantity demanded exceeds quantity supplied", "Quantity supplied exceeds quantity demanded"], ans: 3 },
+            { id: 51, q: "Expectations about future prices affect current supply:", opts: ["Depending on the product, storability, and timing", "In exactly the same way in every market"], ans: 0 },
+            { id: 52, q: "A change in a non-price determinant of demand causes:", opts: ["A change in the good's own price by definition", "Movement along the same demand curve only", "The entire demand curve to shift", "The law of demand to disappear"], ans: 2 },
+            { id: 53, q: "A rightward shift of the demand curve means that:", opts: ["Less is demanded at every price", "More is demanded at every price", "Quantity demanded falls whenever price falls", "Supply must decrease"], ans: 1 },
+            { id: 54, q: "The law of supply describes a negative relationship between price and quantity supplied.", opts: ["False", "True"], ans: 0 },
+            { id: 55, q: "Which is a non-price determinant of demand?", opts: ["Consumer tastes and preferences", "Quantity demanded", "The good's own price", "The point chosen on a demand curve"], ans: 0 },
+            { id: 56, q: "An increase in input prices generally increases supply.", opts: ["False", "True"], ans: 0 },
+            { id: 57, q: "Which event is most likely to shift supply right?", opts: ["A higher tax on producers", "A production subsidy", "A shortage of raw materials", "Higher energy costs"], ans: 1 },
+            { id: 58, q: "A rightward shift means that more is demanded at every price.", opts: ["False", "True"], ans: 1 },
+            { id: 59, q: "A change in income can shift the demand curve.", opts: ["False", "True"], ans: 1 },
+            { id: 60, q: "An increase in supply means producers:", opts: ["Offer less at every given price", "Offer more at every given price", "Respond only to a higher price", "Stop producing"], ans: 1 },
+            { id: 61, q: "A movement along the demand curve is caused by a change in a non-price determinant.", opts: ["False", "True"], ans: 0 },
+            { id: 62, q: "An increase in demand always creates a surplus in the market.", opts: ["False", "True"], ans: 0 },
+            { id: 63, q: "If the price of a substitute good rises, demand for the good under consideration generally:", opts: ["Becomes zero", "Falls", "Moves down along the same curve", "Rises"], ans: 3 },
+            { id: 64, q: "A leftward shift means that less is demanded at every price.", opts: ["False", "True"], ans: 1 },
+            { id: 65, q: "For an inferior good, an increase in consumer income generally:", opts: ["Decreases demand", "Increases demand", "Increases quantity demanded because price falls", "Leaves demand necessarily unchanged"], ans: 0 },
+            { id: 66, q: "If price rises from $3 to $5, other factors constant, there is:", opts: ["A decrease in quantity supplied", "A decrease in supply", "An increase in quantity supplied", "An increase in supply"], ans: 2 },
+            { id: 67, q: "A per-unit tax on producers generally:", opts: ["Decreases supply", "Increases quantity supplied at every price", "Increases supply", "Lowers production costs"], ans: 0 },
+            { id: 68, q: "A demand curve generally slopes:", opts: ["Downward from left to right", "Horizontally in all cases", "Upward from left to right", "Vertically in all cases"], ans: 0 },
+            { id: 69, q: "The law of supply states that, other things equal:", opts: ["A higher price always shifts the supply curve right", "A higher price is associated with a higher quantity supplied", "Price and quantity supplied move in opposite directions", "Price has no effect on quantity supplied"], ans: 1 },
+            { id: 70, q: "Market demand is the sum of quantities demanded by all buyers at each price.", opts: ["False", "True"], ans: 1 },
+            { id: 71, q: "A change in a good's own price shifts the entire demand curve.", opts: ["False", "True"], ans: 0 },
+            { id: 72, q: "A demand curve generally slopes downward.", opts: ["False", "True"], ans: 1 },
+            { id: 73, q: "A change in the good's own price causes movement along the supply curve.", opts: ["False", "True"], ans: 1 },
+            { id: 74, q: "Improved production technology will usually:", opts: ["Decrease supply", "Increase input prices", "Increase supply", "Reduce the number of sellers"], ans: 2 },
+            { id: 75, q: "Supply refers to:", opts: ["The quantity consumers want to buy at each price", "The quantity producers are willing and able to sell at each price", "The quantity sold regardless of price", "Total consumer spending"], ans: 1 },
+            { id: 76, q: "Market equilibrium occurs when quantity demanded equals quantity supplied.", opts: ["False", "True"], ans: 1 },
+            { id: 77, q: "A change in the good's own price causes:", opts: ["A change in tastes", "A change in the number of buyers", "A movement along the same demand curve", "A shift of the entire demand curve"], ans: 2 },
+            { id: 78, q: "When analyzing a change in demand, the first step is to:", opts: ["Assume all goods are inferior", "Calculate supply without considering demand", "Draw a new curve without identifying the event", "Identify the event and determine whether it affects price or a non-price determinant"], ans: 3 },
+            { id: 79, q: "A supply schedule is:", opts: ["A graph of consumer preferences", "A list of production costs only", "A table showing market demand", "A table showing quantities supplied at different prices"], ans: 3 },
+            { id: 80, q: "A demand schedule shows the relationship between:", opts: ["Income and production costs", "Price and quantity demanded", "Price and quantity supplied", "Technology and output"], ans: 1 },
+            { id: 81, q: "A change in the good's own price causes (for supply):", opts: ["A change in technology", "A change in the number of sellers", "A shift in supply", "Movement along the same supply curve"], ans: 3 },
+            { id: 82, q: "Complements are goods for which a rise in the price of one can reduce demand for the other.", opts: ["False", "True"], ans: 1 },
+            { id: 83, q: "If demand decreases, the demand curve shifts:", opts: ["Down along the same curve only", "Leftward", "Rightward", "Up along the same curve only"], ans: 1 },
+            { id: 84, q: "Demand refers to the amount buyers are willing and able to purchase.", opts: ["False", "True"], ans: 1 },
+            { id: 85, q: "A change in tastes or preferences can affect demand.", opts: ["False", "True"], ans: 1 },
+            { id: 86, q: "A per-unit tax on producers generally raises costs and decreases supply.", opts: ["False", "True"], ans: 1 },
+            { id: 87, q: "When production costs fall, firms are generally able to:", opts: ["Move down the same curve because price changed", "Reduce market supply", "Supply less at every price", "Supply more at every price"], ans: 3 },
+            { id: 88, q: "Which example best illustrates substitutes?", opts: ["Cars and gasoline", "Pizza and hamburgers", "Printers and ink cartridges", "Tea and a tea bag"], ans: 1 },
+            { id: 89, q: "Which statement distinguishes supply from quantity supplied?", opts: ["Quantity supplied depends only on income", "Supply is the amount demanded", "Supply is the whole relationship; quantity supplied is an amount at a given price", "They always mean exactly the same thing"], ans: 2 },
+            { id: 90, q: "If the price of a substitute rises, demand for the good in question may increase.", opts: ["False", "True"], ans: 1 },
+            { id: 91, q: "The law of demand states that quantity demanded rises when price rises, other things being equal.", opts: ["False", "True"], ans: 0 },
+            { id: 92, q: "Which is a non-price determinant of supply?", opts: ["Price per unit", "Quantity supplied", "Technology", "The good's own price"], ans: 2 },
+            { id: 93, q: "According to the law of demand, when a good's price rises, quantity demanded:", opts: ["Becomes equal to supply", "Does not change", "Falls", "Rises"], ans: 2 },
+            { id: 94, q: "For a normal good, higher income generally increases demand.", opts: ["False", "True"], ans: 1 },
+            { id: 95, q: "Cars and gasoline are presented in the lecture as:", opts: ["Complements", "Inferior goods in all cases", "Substitutes", "Unrelated goods by definition"], ans: 0 },
+            { id: 96, q: "A demand schedule presents the relationship between a good's price and quantity demanded.", opts: ["False", "True"], ans: 1 },
+            { id: 97, q: "A subsidy to producers generally:", opts: ["Causes movement along the existing curve", "Decreases supply", "Increases production costs", "Increases supply"], ans: 3 },
+            { id: 98, q: "An increase in the number of buyers generally shifts market demand:", opts: ["Along the same curve only", "Into a vertical line", "To the left", "To the right"], ans: 3 },
+            { id: 99, q: "A supply schedule shows quantities producers are willing and able to sell at different prices.", opts: ["False", "True"], ans: 1 },
+            { id: 100, q: "For an inferior good, higher income generally increases demand.", opts: ["False", "True"], ans: 0 },
+            { id: 101, q: "If consumers expect the price of a good to be higher in the future, current demand may:", opts: ["Become supply", "Decrease in every case", "Increase", "Remain fixed by definition"], ans: 2 },
+            { id: 102, q: "Market equilibrium occurs when:", opts: ["Demand is greater than supply", "Prices are always increasing", "Quantity demanded equals quantity supplied", "Supply is greater than demand"], ans: 2 },
+            { id: 103, q: "A subsidy to producers generally reduces supply.", opts: ["False", "True"], ans: 0 },
+            { id: 104, q: "When more firms enter a market, market supply generally:", opts: ["Becomes zero", "Decreases", "Increases", "Remains unchanged"], ans: 2 },
+            { id: 105, q: "An increase in the number of buyers generally shifts market demand to the left.", opts: ["False", "True"], ans: 0 },
+            { id: 106, q: "A decrease in supply is illustrated by:", opts: ["A leftward shift", "A rightward shift", "Movement down the same curve", "Movement up the same curve"], ans: 0 },
+            { id: 107, q: "A change in technology usually shifts the supply curve.", opts: ["False", "True"], ans: 1 },
+            { id: 108, q: "If the price of a complement rises, demand for the good under consideration generally:", opts: ["Does not change in any case", "Falls", "Moves upward along the same curve", "Rises"], ans: 1 },
+            { id: 109, q: "Market demand at a given price is calculated by:", opts: ["Adding prices across buyers", "Adding the quantities demanded by all buyers", "Averaging buyers' quantities", "Subtracting one buyer's demand from another's"], ans: 1 },
+            { id: 110, q: "A leftward shift of the supply curve represents an increase in supply.", opts: ["False", "True"], ans: 0 },
+            { id: 111, q: "The equilibrium price is the price at which a market has a shortage.", opts: ["False", "True"], ans: 0 },
+            { id: 112, q: "Expectations about future prices can affect current demand.", opts: ["False", "True"], ans: 1 },
+            { id: 113, q: "The equilibrium price is the price at which:", opts: ["A shortage occurs", "A surplus occurs", "Producers stop production", "Quantity demanded equals quantity supplied"], ans: 3 },
+            { id: 114, q: "The quantity demanded of a good is:", opts: ["The amount buyers are willing and able to purchase", "The amount purchased at every possible price", "The amount sellers plan to produce", "The total amount stored by firms"], ans: 0 },
+            { id: 115, q: "A surplus occurs when quantity supplied is greater than quantity demanded.", opts: ["False", "True"], ans: 1 },
+            { id: 116, q: "An increase in the number of sellers generally increases market supply.", opts: ["False", "True"], ans: 1 },
+            { id: 117, q: "A supply curve represents:", opts: ["Income and consumption", "Price and demand", "Price and quantity supplied", "Technology and demand"], ans: 2 },
+            { id: 118, q: "An increase in raw-material prices will usually:", opts: ["Cause only an upward movement along the curve", "Decrease supply", "Increase quantity supplied at every price", "Increase supply"], ans: 1 },
+            { id: 119, q: "Substitutes are goods for which a rise in the price of one can increase demand for the other.", opts: ["False", "True"], ans: 1 },
+            { id: 120, q: "Demand represents the quantity of a good that consumers are willing and able to buy at a given price.", opts: ["False", "True"], ans: 1 },
+            { id: 121, q: "Which event causes movement along a supply curve?", opts: ["A change in the good's own price", "A tax on producers", "More sellers", "New technology"], ans: 0 },
+            { id: 122, q: "Which of the following is a possible effect of inflation?", opts: ["A decrease in the purchasing power of money", "A guaranteed increase in real wages", "An increase in the purchasing power of money", "The elimination of scarcity"], ans: 0 },
+            { id: 123, q: "Unemployment refers to a situation in which:", opts: ["All firms increase production", "Everyone has a job", "People choose to retire", "People who are able and willing to work cannot find jobs"], ans: 3 },
+            { id: 124, q: "GDP includes only goods produced by companies owned by citizens of the country.", opts: ["False", "True"], ans: 0 },
+            { id: 125, q: "Unemployment occurs when people who are able and willing to work cannot find jobs.", opts: ["False", "True"], ans: 1 },
+            { id: 126, q: "Nominal GDP is measured using current market prices.", opts: ["False", "True"], ans: 1 },
+            { id: 127, q: "The word \"Domestic\" in GDP refers to:", opts: ["The location of production", "The nationality of consumers", "The nationality of workers", "The ownership of businesses"], ans: 0 },
+            { id: 128, q: "Frictional unemployment may occur when:", opts: ["Prices increase rapidly", "Technology eliminates all jobs", "The economy experiences a permanent decline", "Workers are searching for new jobs"], ans: 3 },
+            { id: 129, q: "GDP measures:", opts: ["The total amount of money in banks", "The total wealth owned by citizens", "The value of final goods and services produced within a country during a period", "The value of imported goods only"], ans: 2 },
+            { id: 130, q: "Inflation is defined as:", opts: ["A continuous decrease in prices", "A decrease in national output only", "A sustained increase in the general price level", "An increase in the number of firms"], ans: 2 },
+            { id: 131, q: "Structural unemployment may result from:", opts: ["A change in consumer preferences for one brand only", "A decrease in the price of one product", "A mismatch between workers' skills and available jobs", "A temporary holiday"], ans: 2 },
+            { id: 132, q: "A decrease in the general price level is called inflation.", opts: ["False", "True"], ans: 0 },
+            { id: 133, q: "If Nominal GDP increases while Real GDP remains unchanged, this may indicate:", opts: ["A decline in all production", "A decrease in population", "A decrease in the price level", "An increase in the general price level"], ans: 3 },
+            { id: 134, q: "Real GDP is calculated using:", opts: ["Constant prices", "Current prices only", "Imported prices", "Stock market prices"], ans: 0 },
+            { id: 135, q: "Nominal GDP is calculated using:", opts: ["Constant prices", "Current prices", "Expected future prices", "International prices only"], ans: 1 },
+            { id: 136, q: "An increase in nominal GDP always means that the economy has produced more goods and services.", opts: ["False", "True"], ans: 0 },
+            { id: 137, q: "Structural unemployment may result from changes in the structure of the economy.", opts: ["False", "True"], ans: 1 },
+            { id: 138, q: "Cyclical unemployment is usually associated with:", opts: ["Economic recessions", "Individual consumer decisions", "Job searching between employers only", "Seasonal weather changes only"], ans: 0 },
+            { id: 139, q: "GDP stands for:", opts: ["General Development Production", "General Domestic Price", "Government Development Plan", "Gross Domestic Product"], ans: 3 },
+            { id: 140, q: "Economic growth refers to an increase in a country's real output over time.", opts: ["False", "True"], ans: 1 },
+            { id: 141, q: "Cyclical unemployment is associated with fluctuations in economic activity.", opts: ["False", "True"], ans: 1 },
+            { id: 142, q: "Inflation refers to a sustained increase in the general price level.", opts: ["False", "True"], ans: 1 },
+            { id: 143, q: "Which of the following is an example of a macroeconomic variable?", opts: ["Egypt's unemployment rate", "The demand for one brand", "The price of one mobile phone", "The profit of one shop"], ans: 0 },
+            { id: 144, q: "The GDP Deflator is an indicator used to measure changes in the general price level of domestically produced final goods and services.", opts: ["False", "True"], ans: 1 },
+            { id: 145, q: "The GDP Deflator is used to measure:", opts: ["Changes in the general price level of domestic production", "The number of workers in the economy", "The unemployment rate", "The value of exports only"], ans: 0 },
+            { id: 146, q: "The main purpose of calculating Real GDP is to:", opts: ["Calculate government debt", "Measure changes in output after removing the effect of price changes", "Measure the total population", "Measure the value of imports only"], ans: 1 },
+            { id: 147, q: "Which of the following is most closely associated with economic growth?", opts: ["A decline in real output", "A decrease in production capacity", "An increase in real output over time", "An increase in unemployment only"], ans: 2 },
+            { id: 148, q: "Real GDP adjusts for changes in the price level.", opts: ["False", "True"], ans: 1 },
+            { id: 149, q: "When the general price level increases, the purchasing power of money generally:", opts: ["Becomes unlimited", "Decreases", "Increases", "Remains unchanged"], ans: 1 },
+            { id: 150, q: "GDP measures the total value of goods and services produced within a country during a specific period.", opts: ["False", "True"], ans: 1 },
+            { id: 151, q: "Frictional unemployment may occur when people are moving between jobs.", opts: ["False", "True"], ans: 1 },
+            { id: 152, q: "Inflation can reduce the purchasing power of money.", opts: ["False", "True"], ans: 1 },
+            { id: 153, q: "The main tools of fiscal policy are:", opts: ["Government spending and taxation", "Imports and exports", "Interest rates and money supply", "Wages and salaries"], ans: 0 },
+            { id: 154, q: "Which of the following is an example of fiscal policy?", opts: ["A commercial bank changes its service fees", "A company changes its product price", "The central bank changes interest rates", "The government increases spending on infrastructure"], ans: 3 },
+            { id: 155, q: "Monetary policy is concerned with controlling the money supply and interest rates.", opts: ["False", "True"], ans: 1 },
+            { id: 156, q: "Fiscal policy is mainly conducted by the central bank.", opts: ["False", "True"], ans: 0 },
+            { id: 157, q: "Which of the following is a tool of monetary policy?", opts: ["Changing interest rates", "Government infrastructure spending", "Income tax collection", "Public education expenditure"], ans: 0 },
+            { id: 158, q: "The Central Bank of Egypt is responsible for conducting monetary policy in Egypt.", opts: ["False", "True"], ans: 1 },
+            { id: 159, q: "Government spending and taxation are tools of fiscal policy.", opts: ["False", "True"], ans: 1 },
+            { id: 160, q: "Monetary policy is mainly conducted by:", opts: ["Commercial companies", "Households", "Individual consumers", "The central bank"], ans: 3 },
+            { id: 161, q: "If the Central Bank of Egypt increases interest rates, this is an example of:", opts: ["Fiscal policy", "Industrial policy", "Monetary policy", "Trade policy"], ans: 2 }
+        ];
+
+        const economicsEssays = [
+            {
+                title: "Question 1: Compare between Fiscal Policy and Monetary Policy",
+                prompt: "Compare between Fiscal Policy and Monetary Policy in terms of definition, responsible authority, main tools, and economic objectives.",
+                answerHtml: `
+                    <table class="comp-table">
+                        <thead>
+                            <tr>
+                                <th>Point of Comparison</th>
+                                <th>Fiscal Policy</th>
+                                <th>Monetary Policy</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Definition</strong></td>
+                                <td>Government policy that uses spending and taxation to influence economic activity.</td>
+                                <td>Policy concerned with controlling the money supply and interest rates.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Responsible Authority</strong></td>
+                                <td>The Government.</td>
+                                <td>The Central Bank.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Main Tools</strong></td>
+                                <td>Government spending and taxation.</td>
+                                <td>Money supply and interest rates.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Economic Objectives</strong></td>
+                                <td>Supporting economic growth, employment, and economic stability.</td>
+                                <td>Controlling inflation and maintaining monetary stability.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `
+            },
+            {
+                title: "Question 2: Compare between Microeconomics and Macroeconomics",
+                prompt: "Compare between Microeconomics and Macroeconomics in terms of definition, scope of study, main economic issues, and examples.",
+                answerHtml: `
+                    <table class="comp-table">
+                        <thead>
+                            <tr>
+                                <th>Point of Comparison</th>
+                                <th>Microeconomics</th>
+                                <th>Macroeconomics</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><strong>Definition</strong></td>
+                                <td>The branch of economics that studies individual consumers, firms, and markets.</td>
+                                <td>The branch of economics that studies the economy as a whole.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Scope of Study</strong></td>
+                                <td>Individual economic units and specific markets.</td>
+                                <td>Overall economic performance.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Main Economic Issues</strong></td>
+                                <td>Demand, supply, market equilibrium, and consumer behavior.</td>
+                                <td>GDP, inflation, unemployment, and economic growth.</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Examples</strong></td>
+                                <td>The demand for smartphones and the price of a specific product.</td>
+                                <td>Egypt's unemployment rate and national inflation.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                `
+            },
+            {
+                title: "Question 3: Market Equilibrium, Shortage, and Surplus Calculation",
+                prompt: `
+                    Given the demand and supply schedule:
+                    <table class="comp-table" style="margin-bottom:10px;">
+                        <thead><tr><th>Price (EGP)</th><th>Quantity Demanded</th><th>Quantity Supplied</th></tr></thead>
+                        <tbody>
+                            <tr><td>4</td><td>80</td><td>40</td></tr>
+                            <tr><td>6</td><td>70</td><td>50</td></tr>
+                            <tr><td>8</td><td>60</td><td>60</td></tr>
+                            <tr><td>10</td><td>50</td><td>70</td></tr>
+                            <tr><td>12</td><td>40</td><td>80</td></tr>
+                        </tbody>
+                    </table>
+                    <strong>Required:</strong><br>
+                    1. Determine the equilibrium price and equilibrium quantity.<br>
+                    2. Calculate the shortage or surplus when the price is EGP 6.<br>
+                    3. Calculate the shortage or surplus when the price is EGP 10 (and EGP 12).
+                `,
+                answerHtml: `
+                    <div style="direction:ltr; text-align:left; line-height:1.7; font-size:0.9rem;">
+                        <p><strong>1. Equilibrium Price & Quantity:</strong><br>
+                        Market equilibrium occurs when: Quantity Demanded = Quantity Supplied<br>
+                        • <strong>Equilibrium Price</strong> = EGP 8<br>
+                        • <strong>Equilibrium Quantity</strong> = 60 units</p>
+                        <p style="margin-top:8px;"><strong>2. At Price = EGP 6:</strong><br>
+                        Shortage = Quantity Demanded − Quantity Supplied = 70 − 50 = <strong>20 units (Shortage)</strong></p>
+                        <p style="margin-top:8px;"><strong>3. At Price = EGP 10 (and EGP 12):</strong><br>
+                        • At EGP 10: Surplus = Quantity Supplied − Quantity Demanded = 70 − 50 = <strong>20 units (Surplus)</strong><br>
+                        • At EGP 12 (per revision sheet answer key): Surplus = 80 − 40 = <strong>40 units (Surplus)</strong></p>
+                    </div>
+                `
+            },
+            {
+                title: "Question 4: Consumer Price Index (CPI) & Inflation Rate",
+                prompt: `
+                    Given: <strong>CPI (2025) = 120</strong>, and <strong>CPI (2026) = 132</strong>.<br>
+                    <strong>Required:</strong><br>
+                    1. Define inflation.<br>
+                    2. Calculate the inflation rate between 2025 and 2026.<br>
+                    3. Explain briefly how inflation affects the purchasing power of money.
+                `,
+                answerHtml: `
+                    <div style="direction:ltr; text-align:left; line-height:1.7; font-size:0.9rem;">
+                        <p><strong>1. Definition of Inflation:</strong><br>
+                        Inflation is a sustained increase in the general price level of goods and services.</p>
+                        <p style="margin-top:8px;"><strong>2. Inflation Rate Calculation:</strong><br>
+                        Inflation Rate = ((CPI₂ − CPI₁) / CPI₁) × 100<br>
+                        = ((132 − 120) / 120) × 100 = (12 / 120) × 100 = <strong>10%</strong></p>
+                        <p style="margin-top:8px;"><strong>3. Effect on Purchasing Power:</strong><br>
+                        Inflation reduces the purchasing power of money because consumers can buy fewer goods and services with the same amount of money.</p>
+                    </div>
+                `
+            }
+        ];
+
+        /* =========================================================================
+           2. SUBJECTS REGISTRY (ECONOMICS + GENERAL RISK)
+           ========================================================================= */
+        const subjectsRegistry = {
+            economics: {
+                name: "الاقتصاد (Economics)",
+                shortName: "Economics",
+                icon: "📈",
+                desc: "بنك المراجعة النهائية الشامل • 161 سؤال MCQ + المقالي والمسائل",
+                mcq: economicsMCQ,
+                essays: economicsEssays
+            },
+            general_risk: {
+                name: "جينيرال ريسك (General Risk)",
+                shortName: "General Risk",
+                icon: "🛡️",
+                desc: "لسه الدكتورة منزلتش البنك",
+                mcq: [],
+                essays: []
+            }
+        };
+
+        /* =========================================================================
+           3. STATE & NAVIGATION
+           ========================================================================= */
+        let currentSubjectKey = null;
+        let lastReport = [];
+
+        let session = {
+            mode: "training",
+            questions: [],
+            idx: 0,
+            answers: [],
+            streak: 0,
+            qStart: 0,
+            sStart: 0,
+            qTimer: null,
+            sTimer: null,
+            totalRemSec: 600,
+            answered: false
+        };
+
+        function getSubjectStatsKey() {
+            return `bot_stats_${currentSubjectKey}`;
+        }
+
+        function getSubjectWrongKey() {
+            return `bot_wrongs_${currentSubjectKey}`;
+        }
+
+        function loadSubjectStats() {
+            return JSON.parse(localStorage.getItem(getSubjectStatsKey()) || '{"solved":0,"correct":0,"timeSec":0}');
+        }
+
+        function loadSubjectWrongs() {
+            return JSON.parse(localStorage.getItem(getSubjectWrongKey()) || '[]');
+        }
+
+        function hideAllViews() {
+            ['subjectView', 'entryView', 'emptySubjectView', 'trainingView', 'quizLobbyView', 'sessionView', 'resultsView', 'browserView', 'essayView'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+        }
+
+        function goToSubjectSelect() {
+            stopTimers();
+            currentSubjectKey = null;
+            document.getElementById('headerTitle').innerText = "منصة بنوك الأسئلة والمراجعة النهائية";
+            document.getElementById('headerSub').innerText = "إعداد: Ziad Alshora • اختر المادة للبدء";
+            document.getElementById('changeSubjectBtn').classList.add('hidden');
+            hideAllViews();
+            document.getElementById('subjectView').classList.remove('hidden');
+        }
+
+        function selectSubject(subKey) {
+            stopTimers();
+            currentSubjectKey = subKey;
+            const sub = subjectsRegistry[subKey];
+
+            document.getElementById('headerTitle').innerText = `بنك أسئلة ${sub.name}`;
+            document.getElementById('headerSub').innerText = sub.desc;
+            document.getElementById('changeSubjectBtn').classList.remove('hidden');
+
+            if (sub.mcq.length === 0) {
+                hideAllViews();
+                document.getElementById('emptySubjectView').classList.remove('hidden');
+                return;
+            }
+
+            backToModeSelect();
+        }
+
+        function backToModeSelect() {
+            stopTimers();
+            if (!currentSubjectKey) {
+                goToSubjectSelect();
+                return;
+            }
+            const sub = subjectsRegistry[currentSubjectKey];
+            document.getElementById('activeSubjectBadge').innerText = `${sub.icon} ${sub.name}`;
+            document.getElementById('entrySubjectDesc').innerText = sub.desc;
+
+            hideAllViews();
+            document.getElementById('entryView').classList.remove('hidden');
+        }
+
+        function openTrainingMode() {
+            stopTimers();
+            hideAllViews();
+            document.getElementById('trainingView').classList.remove('hidden');
+        }
+
+        function openQuizLobby() {
+            stopTimers();
+            const sub = subjectsRegistry[currentSubjectKey];
+            const stats = loadSubjectStats();
+            const wrongs = loadSubjectWrongs();
+
+            document.getElementById('quizBannerTitle').innerText = `🤖 بنك أسئلة ${sub.name}`;
+            document.getElementById('totalQsBadge').innerText = sub.mcq.length;
+
+            const limitSel = document.getElementById('qLimitSelect');
+            limitSel.options[3].text = `جميع الأسئلة مرة واحدة (${sub.mcq.length} سؤال)`;
+
+            document.getElementById('statSolved').innerText = stats.solved;
+            const acc = stats.solved > 0 ? Math.round((stats.correct / stats.solved) * 100) : 0;
+            document.getElementById('statAcc').innerText = `${acc}%`;
+            const avg = stats.solved > 0 ? (stats.timeSec / stats.solved).toFixed(1) : 0;
+            document.getElementById('statAvg').innerText = `${avg}ث`;
+            document.getElementById('statWrong').innerText = wrongs.length;
+            document.getElementById('wrongModeBadge').innerText = wrongs.length;
+
+            hideAllViews();
+            document.getElementById('quizLobbyView').classList.remove('hidden');
+        }
+
+        /* =========================================================================
+           4. PINNED DARK MODE TOGGLE
+           ========================================================================= */
+        function syncThemeButtonUI() {
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            document.getElementById('topThemeIcon').innerText = isDark ? '☀️' : '🌙';
+            document.getElementById('topThemeText').innerText = isDark ? 'الوضع النهاري' : 'الوضع الليلي';
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                localStorage.setItem('econ_theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                localStorage.setItem('econ_theme', 'dark');
+            }
+            syncThemeButtonUI();
+        }
+
+        /* =========================================================================
+           5. TRAINING SUB-VIEWS (ESSAY & MCQ BROWSER)
+           ========================================================================= */
+        function openBankBrowser() {
+            stopTimers();
+            const sub = subjectsRegistry[currentSubjectKey];
+            document.getElementById('browserTitle').innerText = `📖 أسئلة MCQ (${sub.mcq.length} سؤال)`;
+            document.getElementById('browserListContainer').innerHTML = sub.mcq.map((q, i) => `
+                <div class="essay-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                        <span class="q-tag">#${i + 1} • ${q.opts.length === 2 ? 'True / False' : 'MCQ'}</span>
+                        <button class="pill-btn" style="padding:5px 11px; font-size:0.78rem;" onclick="document.getElementById('bAns_${i}').classList.toggle('hidden')">👁️ الإجابة</button>
+                    </div>
+                    <div style="font-weight:800; margin-bottom:8px; direction:ltr; text-align:left;">${q.q}</div>
+                    <ul style="list-style:none; font-size:0.86rem; color:var(--text-muted); direction:ltr; text-align:left; display:flex; flex-direction:column; gap:4px;">
+                        ${q.opts.map((o, oi) => `<li>${["A", "B", "C", "D"][oi]}) ${o}</li>`).join('')}
+                    </ul>
+                    <div id="bAns_${i}" class="hidden" style="margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--success-soft); border:1px solid var(--success); color:var(--success); font-weight:900; direction:ltr; text-align:left; font-size:0.88rem;">
+                        ✅ Correct Answer: ${q.opts[q.ans]}
+                    </div>
+                </div>
+            `).join('');
+
+            hideAllViews();
+            document.getElementById('browserView').classList.remove('hidden');
+        }
+
+        function toggleAllBrowserAns(show) {
+            document.querySelectorAll('[id^="bAns_"]').forEach(el => {
+                if (show) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+        }
+
+        function openEssaySection() {
+            stopTimers();
+            const sub = subjectsRegistry[currentSubjectKey];
+            if (!sub.essays || sub.essays.length === 0) {
+                alert("لا توجد أسئلة مقالية مسجلة لهذه المادة حالياً.");
+                return;
+            }
+            document.getElementById('essayListContainer').innerHTML = sub.essays.map((item, i) => `
+                <div class="essay-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+                        <strong style="color:var(--primary); font-size:1rem; direction:ltr;">${item.title}</strong>
+                        <button class="pill-btn" style="padding:5px 12px; font-size:0.8rem;" onclick="document.getElementById('essayAns_${i}').classList.toggle('hidden')">👁️ إظهار / إخفاء الحل</button>
+                    </div>
+                    <div style="font-size:0.9rem; margin-bottom:12px; direction:ltr; text-align:left; line-height:1.6;">${item.prompt}</div>
+                    <div id="essayAns_${i}" style="padding:14px; border-radius:12px; background:var(--card-bg); border:1px solid var(--primary);">
+                        ${item.answerHtml}
+                    </div>
+                </div>
+            `).join('');
+
+            hideAllViews();
+            document.getElementById('essayView').classList.remove('hidden');
+        }
+
+        function toggleAllEssays(show) {
+            document.querySelectorAll('[id^="essayAns_"]').forEach(el => {
+                if (show) el.classList.remove('hidden');
+                else el.classList.add('hidden');
+            });
+        }
+
+        /* =========================================================================
+           6. QUIZ ENGINE
+           ========================================================================= */
+        function formatMMSS(sec) {
+            const s = Math.max(0, Math.floor(sec));
+            return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+        }
+
+        function shuffleArr(arr) {
+            const c = [...arr];
+            for (let i = c.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [c[i], c[j]] = [c[j], c[i]];
+            }
+            return c;
+        }
+
+        function startSession(mode, overrideQs = null) {
+            stopTimers();
+            const sub = subjectsRegistry[currentSubjectKey];
+            const wrongIds = loadSubjectWrongs();
+
+            let pool = [];
+            if (overrideQs) {
+                pool = [...overrideQs];
+            } else if (mode === 'wrong_review') {
+                pool = sub.mcq.filter(q => wrongIds.includes(q.id));
+                if (pool.length === 0) {
+                    alert("ممتاز! لا توجد أخطاء مسجلة حالياً للمراجعة 🎉");
+                    return;
+                }
+            } else {
+                pool = [...sub.mcq];
+            }
+
+            const shouldShuffle = document.getElementById('shuffleCheck').checked;
+            if (shouldShuffle) pool = shuffleArr(pool);
+
+            const limitVal = document.getElementById('qLimitSelect').value;
+            if (mode !== 'speed_blitz' && mode !== 'wrong_review' && !overrideQs && limitVal !== 'all') {
+                pool = pool.slice(0, parseInt(limitVal, 10));
+            }
+
+            session = {
+                mode,
+                questions: pool,
+                idx: 0,
+                answers: [],
+                streak: 0,
+                qStart: Date.now(),
+                sStart: Date.now(),
+                qTimer: null,
+                sTimer: null,
+                totalRemSec: mode === 'speed_blitz' ? 60 : Math.max(180, pool.length * 35),
+                answered: false
+            };
+
+            hideAllViews();
+            document.getElementById('sessionView').classList.remove('hidden');
+
+            setupTotalTimer();
+            renderQuestion();
+        }
+
+        function setupTotalTimer() {
+            const box = document.getElementById('hudTotalTimerBox');
+            const lbl = document.getElementById('hudTotalTimerLbl');
+            const val = document.getElementById('hudTotalTimerVal');
+            box.classList.remove('warn');
+
+            if (session.mode === 'timed_exam' || session.mode === 'speed_blitz') {
+                lbl.innerText = "⏳ الوقت المتبقي";
+                val.innerText = formatMMSS(session.totalRemSec);
+                session.sTimer = setInterval(() => {
+                    session.totalRemSec--;
+                    val.innerText = formatMMSS(session.totalRemSec);
+                    if (session.totalRemSec <= 10) box.classList.add('warn');
+                    if (session.totalRemSec <= 0) {
+                        stopTimers();
+                        finishSession(true);
+                    }
+                }, 1000);
+            } else {
+                lbl.innerText = "⏳ زمن الجلسة";
+                val.innerText = "00:00";
+                session.sTimer = setInterval(() => {
+                    val.innerText = formatMMSS((Date.now() - session.sStart) / 1000);
+                }, 1000);
+            }
+        }
+
+        function renderQuestion() {
+            if (session.qTimer) clearInterval(session.qTimer);
+
+            const sub = subjectsRegistry[currentSubjectKey];
+            const q = session.questions[session.idx];
+            const total = session.questions.length;
+            session.answered = false;
+            session.qStart = Date.now();
+
+            document.getElementById('hudProgress').innerText = `${session.idx + 1} / ${total}`;
+            document.getElementById('hudStreak').innerText = `${session.streak} 🔥`;
+            document.getElementById('progressBar').style.width = `${(session.idx / total) * 100}%`;
+
+            document.getElementById('qSubjectTag').innerText = `${sub.icon} ${sub.shortName}`;
+            document.getElementById('qTypeTag').innerText = q.opts.length === 2 ? "True / False" : "Multiple Choice";
+            document.getElementById('qTextDisplay').innerText = q.q;
+
+            document.getElementById('feedbackPanel').classList.add('hidden');
+            document.getElementById('hintBtn').disabled = q.opts.length <= 2;
+            document.getElementById('nextBtn').innerText = (session.idx === total - 1) ? "🏁 إنهاء وعرض النتيجة" : "السؤال التالي ⏭️";
+
+            const letters = ["A", "B", "C", "D"];
+            document.getElementById('optionsContainer').innerHTML = q.opts.map((opt, i) => `
+                <button class="opt-btn" id="opt_${i}" onclick="chooseOption(${i})">
+                    <span class="opt-badge">${letters[i]}</span>
+                    <span style="flex:1;">${opt}</span>
+                </button>
+            `).join('');
+
+            const qVal = document.getElementById('hudQTimerVal');
+            qVal.innerText = "00:00";
+            session.qTimer = setInterval(() => {
+                qVal.innerText = formatMMSS((Date.now() - session.qStart) / 1000);
+            }, 250);
+        }
+
+        function chooseOption(selIdx) {
+            if (session.answered) return;
+            if (session.qTimer) clearInterval(session.qTimer);
+
+            const q = session.questions[session.idx];
+            const sec = Math.max(0.5, Number(((Date.now() - session.qStart) / 1000).toFixed(1)));
+            const isOk = selIdx === q.ans;
+
+            session.answered = true;
+            session.streak = isOk ? session.streak + 1 : 0;
+            document.getElementById('hudStreak').innerText = `${session.streak} 🔥`;
+
+            recordAnswer(q, selIdx, isOk, sec, false);
+
+            const btns = document.querySelectorAll('#optionsContainer .opt-btn');
+            btns.forEach(b => b.disabled = true);
+
+            if (session.mode === 'training' || session.mode === 'wrong_review') {
+                btns[q.ans].classList.add('correct');
+                if (!isOk && btns[selIdx]) btns[selIdx].classList.add('wrong');
+
+                const fb = document.getElementById('feedbackPanel');
+                fb.classList.remove('hidden', 'ok', 'bad');
+                fb.classList.add(isOk ? 'ok' : 'bad');
+                document.getElementById('feedbackTitle').innerHTML = isOk
+                    ? `<span style="color:var(--success);">✅ إجابة صحيحة!</span>`
+                    : `<span style="color:var(--danger);">❌ إجابة خاطئة — الإجابة الصحيحة: ${q.opts[q.ans]}</span>`;
+                document.getElementById('feedbackTime').innerText = `⏱️ الوقت: ${sec} ثانية`;
+            } else if (session.mode === 'speed_blitz') {
+                btns[q.ans].classList.add('correct');
+                if (!isOk && btns[selIdx]) btns[selIdx].classList.add('wrong');
+                setTimeout(() => nextQuestion(true), 400);
+            } else {
+                if (btns[selIdx]) btns[selIdx].classList.add('selected');
+                setTimeout(() => nextQuestion(true), 300);
+            }
+        }
+
+        function recordAnswer(q, selIdx, isOk, sec, timedOut) {
+            session.answers.push({ q, selIdx, isOk, sec, timedOut });
+
+            const stats = loadSubjectStats();
+            let wrongs = loadSubjectWrongs();
+
+            stats.solved++;
+            if (isOk) {
+                stats.correct++;
+                wrongs = wrongs.filter(id => id !== q.id);
+            } else {
+                if (!wrongs.includes(q.id)) wrongs.push(q.id);
+            }
+            stats.timeSec = Number((stats.timeSec + sec).toFixed(1));
+
+            localStorage.setItem(getSubjectStatsKey(), JSON.stringify(stats));
+            localStorage.setItem(getSubjectWrongKey(), JSON.stringify(wrongs));
+        }
+
+        function useHint() {
+            if (session.answered) return;
+            const q = session.questions[session.idx];
+            const wrongs = q.opts.map((_, i) => i).filter(i => i !== q.ans && !document.getElementById(`opt_${i}`).classList.contains('eliminated'));
+            if (wrongs.length > 0) {
+                const pick = wrongs[Math.floor(Math.random() * wrongs.length)];
+                const b = document.getElementById(`opt_${pick}`);
+                b.classList.add('eliminated');
+                b.disabled = true;
+                document.getElementById('hintBtn').disabled = true;
+            }
+        }
+
+        function nextQuestion(fromAuto = false) {
+            if (!session.answered && !fromAuto) {
+                if (session.qTimer) clearInterval(session.qTimer);
+                const q = session.questions[session.idx];
+                const sec = Math.max(0.5, Number(((Date.now() - session.qStart) / 1000).toFixed(1)));
+                recordAnswer(q, -1, false, sec, false);
+            }
+
+            if (session.idx < session.questions.length - 1) {
+                session.idx++;
+                renderQuestion();
+            } else {
+                finishSession(false);
+            }
+        }
+
+        function endSessionEarly() {
+            if (session.answers.length === 0) {
+                stopTimers();
+                openQuizLobby();
+                return;
+            }
+            finishSession(false);
+        }
+
+        function stopTimers() {
+            if (session.qTimer) clearInterval(session.qTimer);
+            if (session.sTimer) clearInterval(session.sTimer);
+        }
+
+        /* =========================================================================
+           7. RESULTS REPORT
+           ========================================================================= */
+        function finishSession(timeUp) {
+            stopTimers();
+            const totalElapsed = Math.max(1, Math.round((Date.now() - session.sStart) / 1000));
+            const list = session.answers;
+            const total = list.length || 1;
+            const okCount = list.filter(a => a.isOk).length;
+            const badCount = list.length - okCount;
+            const pct = Math.round((okCount / total) * 100);
+            const avg = list.length > 0 ? (list.reduce((s, a) => s + a.sec, 0) / list.length).toFixed(1) : 0;
+
+            document.getElementById('resPercent').innerText = `${pct}%`;
+            document.getElementById('resFraction').innerText = `${okCount} / ${list.length}`;
+            document.getElementById('resCorrect').innerText = okCount;
+            document.getElementById('resWrong').innerText = badCount;
+            document.getElementById('resTotalTime').innerText = formatMMSS(totalElapsed);
+            document.getElementById('resAvgTime').innerText = `${avg} ث`;
+
+            document.getElementById('resTitle').innerText = timeUp ? "⏰ انتهى الوقت! تقريرك الكامل:" : (pct >= 80 ? "🏆 أداء ممتاز!" : "📊 نتيجة الكويز");
+            document.getElementById('resSub').innerText = `أجبت على ${list.length} سؤال بمتوسط سرعة ${avg} ثانية للسؤال.`;
+
+            const retryBtn = document.getElementById('retryWrongBtn');
+            if (badCount > 0) retryBtn.classList.remove('hidden');
+            else retryBtn.classList.add('hidden');
+
+            lastReport = list;
+            renderReview('all');
+
+            hideAllViews();
+            document.getElementById('resultsView').classList.remove('hidden');
+        }
+
+        function filterReview(type) {
+            document.getElementById('fltAll').classList.toggle('active', type === 'all');
+            document.getElementById('fltWrong').classList.toggle('active', type === 'wrong');
+            document.getElementById('fltCorrect').classList.toggle('active', type === 'correct');
+            renderReview(type);
+        }
+
+        function renderReview(type) {
+            let items = lastReport;
+            if (type === 'wrong') items = items.filter(a => !a.isOk);
+            if (type === 'correct') items = items.filter(a => a.isOk);
+
+            const container = document.getElementById('reviewListContainer');
+            if (items.length === 0) {
+                container.innerHTML = `<div style="text-align:center; padding:18px; color:var(--text-muted); font-weight:700;">لا توجد أسئلة في هذا التصنيف.</div>`;
+                return;
+            }
+
+            container.innerHTML = items.map((item, idx) => {
+                const q = item.q;
+                const userAns = item.selIdx >= 0 ? q.opts[item.selIdx] : (item.timedOut ? "Time Out" : "Skipped");
+                return `
+                    <div class="review-card ${item.isOk ? 'ok' : 'bad'}">
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                            <strong style="color:${item.isOk ? 'var(--success)' : 'var(--danger)'};">
+                                ${item.isOk ? '✅ صحيح' : '❌ خطأ'} • #${idx + 1}
+                            </strong>
+                            <span style="font-size:0.8rem; font-weight:800; color:var(--primary);">⏱️ ${item.sec} ثانية</span>
+                        </div>
+                        <div style="font-weight:800; margin-bottom:8px; direction:ltr; text-align:left;">${q.q}</div>
+                        <div style="font-size:0.86rem; direction:ltr; text-align:left;">
+                            <strong>Your Answer:</strong> <span style="color:${item.isOk ? 'var(--success)' : 'var(--danger)'}; font-weight:800;">${userAns}</span>
+                        </div>
+                        ${!item.isOk ? `<div style="font-size:0.86rem; direction:ltr; text-align:left; margin-top:4px;"><strong>Correct Answer:</strong> <span style="color:var(--success); font-weight:900;">${q.opts[q.ans]}</span></div>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function retrySessionWrongs() {
+            const wrongQs = lastReport.filter(a => !a.isOk).map(a => a.q);
+            if (wrongQs.length > 0) startSession('training', wrongQs);
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            if (localStorage.getItem('econ_theme') === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+            }
+            syncThemeButtonUI();
+            goToSubjectSelect();
+        });
+    </script>
+</body>
+</html>
