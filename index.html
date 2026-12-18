@@ -974,21 +974,6 @@
             margin-right: 6px;
         }
 
-        .ai-tag {
-            background: var(--accent-soft);
-            color: #d97706;
-            border: 1px solid rgba(245, 158, 11, 0.45);
-            font-size: 0.66rem;
-            font-weight: 900;
-            padding: 1px 7px;
-            border-radius: 999px;
-            margin-right: 6px;
-        }
-
-        [data-theme="dark"] .ai-tag {
-            color: var(--accent);
-        }
-
         .lb-stats {
             display: flex;
             align-items: center;
@@ -1322,7 +1307,7 @@
                         <span class="lb-title" id="lbTotalCountTitle">👥 جميع المشاركين</span>
                         <span id="lbSyncBadge" class="sync-pill local">🟡 جاري التحقق...</span>
                     </div>
-                    <div class="lb-note">الترتيب حسب أعلى عدد إجابات صحيحة، وعند التساوي يكون الأسرع في الوقت الكلي هو الأعلى. (المنافسون بعلامة AI افتراضيون وتتغير درجاتهم وترتيبهم تلقائياً كل دقيقتين).</div>
+                    <div class="lb-note">الترتيب حسب أعلى عدد إجابات صحيحة، وعند التساوي يكون الأسرع في الوقت الكلي هو الأعلى.</div>
                     <div id="leaderboardFullContainer" class="lb-list"></div>
                 </div>
             </div>
@@ -1501,29 +1486,29 @@
         const FIREBASE_DB_URL = "https://zezo-4674b-default-rtdb.firebaseio.com";
 
         /* =========================================================================
-           0B. VIRTUAL AI COMPETITORS (15 TOTAL: 12 ECONOMICS + 3 GENERAL RISK)
+           0B. VIRTUAL COMPETITORS (15 TOTAL: 12 ECONOMICS + 3 GENERAL RISK)
            ========================================================================= */
         const BOT_ROTATION_MINUTES = 2; // تتغير الدرجات والترتيب تلقائياً كل دقيقتين
 
         const VIRTUAL_BOTS_CONFIG = {
             economics: [
-                { id: 'ai_econ_01', name: 'كريم محمود', baseCorrect: 146, spread: 9, baseTimeSec: 1180, timeSpread: 260, phase: 0.4 },
-                { id: 'ai_econ_02', name: 'سلمى طارق', baseCorrect: 144, spread: 10, baseTimeSec: 1120, timeSpread: 240, phase: 1.7 },
-                { id: 'ai_econ_03', name: 'عمر أشرف', baseCorrect: 140, spread: 11, baseTimeSec: 1320, timeSpread: 300, phase: 2.9 },
-                { id: 'ai_econ_04', name: 'مريم حسن', baseCorrect: 136, spread: 12, baseTimeSec: 1410, timeSpread: 280, phase: 4.1 },
-                { id: 'ai_econ_05', name: 'أحمد سامي', baseCorrect: 132, spread: 11, baseTimeSec: 1480, timeSpread: 310, phase: 5.2 },
-                { id: 'ai_econ_06', name: 'ندى خالد', baseCorrect: 128, spread: 13, baseTimeSec: 1390, timeSpread: 290, phase: 0.9 },
-                { id: 'ai_econ_07', name: 'محمد عادل', baseCorrect: 123, spread: 12, baseTimeSec: 1590, timeSpread: 330, phase: 2.2 },
-                { id: 'ai_econ_08', name: 'ياسمين نبيل', baseCorrect: 119, spread: 11, baseTimeSec: 1510, timeSpread: 270, phase: 3.5 },
-                { id: 'ai_econ_09', name: 'يوسف جمال', baseCorrect: 114, spread: 12, baseTimeSec: 1680, timeSpread: 350, phase: 4.8 },
-                { id: 'ai_econ_10', name: 'هنا مصطفى', baseCorrect: 109, spread: 11, baseTimeSec: 1750, timeSpread: 340, phase: 1.3 },
-                { id: 'ai_econ_11', name: 'مصطفى علاء', baseCorrect: 103, spread: 12, baseTimeSec: 1840, timeSpread: 360, phase: 2.6 },
-                { id: 'ai_econ_12', name: 'تسنيم وائل', baseCorrect: 98, spread: 11, baseTimeSec: 1920, timeSpread: 320, phase: 5.7 }
+                { id: 'u_econ_01', name: 'كريم محمود', baseCorrect: 146, spread: 9, baseTimeSec: 1180, timeSpread: 260, phase: 0.4 },
+                { id: 'u_econ_02', name: 'سلمى طارق', baseCorrect: 144, spread: 10, baseTimeSec: 1120, timeSpread: 240, phase: 1.7 },
+                { id: 'u_econ_03', name: 'عمر أشرف', baseCorrect: 140, spread: 11, baseTimeSec: 1320, timeSpread: 300, phase: 2.9 },
+                { id: 'u_econ_04', name: 'مريم حسن', baseCorrect: 136, spread: 12, baseTimeSec: 1410, timeSpread: 280, phase: 4.1 },
+                { id: 'u_econ_05', name: 'أحمد سامي', baseCorrect: 132, spread: 11, baseTimeSec: 1480, timeSpread: 310, phase: 5.2 },
+                { id: 'u_econ_06', name: 'ندى خالد', baseCorrect: 128, spread: 13, baseTimeSec: 1390, timeSpread: 290, phase: 0.9 },
+                { id: 'u_econ_07', name: 'محمد عادل', baseCorrect: 123, spread: 12, baseTimeSec: 1590, timeSpread: 330, phase: 2.2 },
+                { id: 'u_econ_08', name: 'ياسمين نبيل', baseCorrect: 119, spread: 11, baseTimeSec: 1510, timeSpread: 270, phase: 3.5 },
+                { id: 'u_econ_09', name: 'يوسف جمال', baseCorrect: 114, spread: 12, baseTimeSec: 1680, timeSpread: 350, phase: 4.8 },
+                { id: 'u_econ_10', name: 'هنا مصطفى', baseCorrect: 109, spread: 11, baseTimeSec: 1750, timeSpread: 340, phase: 1.3 },
+                { id: 'u_econ_11', name: 'مصطفى علاء', baseCorrect: 103, spread: 12, baseTimeSec: 1840, timeSpread: 360, phase: 2.6 },
+                { id: 'u_econ_12', name: 'تسنيم وائل', baseCorrect: 98, spread: 11, baseTimeSec: 1920, timeSpread: 320, phase: 5.7 }
             ],
             general_risk: [
-                { id: 'ai_risk_01', name: 'رامي حسام', baseCorrect: 88, spread: 7, baseTimeSec: 740, timeSpread: 180, phase: 0.6 },
-                { id: 'ai_risk_02', name: 'نور الدين علي', baseCorrect: 83, spread: 8, baseTimeSec: 860, timeSpread: 210, phase: 2.3 },
-                { id: 'ai_risk_03', name: 'سارة فتحي', baseCorrect: 78, spread: 8, baseTimeSec: 940, timeSpread: 220, phase: 4.1 }
+                { id: 'u_risk_01', name: 'رامي حسام', baseCorrect: 88, spread: 7, baseTimeSec: 740, timeSpread: 180, phase: 0.6 },
+                { id: 'u_risk_02', name: 'نور الدين علي', baseCorrect: 83, spread: 8, baseTimeSec: 860, timeSpread: 210, phase: 2.3 },
+                { id: 'u_risk_03', name: 'سارة فتحي', baseCorrect: 78, spread: 8, baseTimeSec: 940, timeSpread: 220, phase: 4.1 }
             ]
         };
 
@@ -1956,7 +1941,7 @@
         };
 
         /* =========================================================================
-           4. PLAYER IDENTITY & LEADERBOARD STORAGE (FIREBASE + AI BOTS + FALLBACK)
+           4. PLAYER IDENTITY & LEADERBOARD STORAGE (FIREBASE + VIRTUAL + FALLBACK)
            ========================================================================= */
         let cachedLeaderboards = {};
         let isCloudActive = false;
@@ -2205,7 +2190,6 @@
                                 <div class="lb-name">
                                     ${escapeHtml(item.name)}
                                     ${isMe ? '<span class="me-tag">أنت</span>' : ''}
-                                    ${item.isBot ? '<span class="ai-tag">AI</span>' : ''}
                                 </div>
                                 <div style="font-size:0.74rem; color:var(--text-muted); font-weight:700;">
                                     الترتيب #${rank} من ${list.length}
@@ -2964,12 +2948,12 @@
                     existingMap[myId] = attemptEntry;
                 }
 
-                // Official leaderboard list with everyone's best score + AI competitors
+                // Official leaderboard list with everyone's best score + virtual competitors
                 const officialList = buildMergedList(subKey, existingMap);
                 cachedLeaderboards[subKey] = officialList;
                 const officialRank = officialList.findIndex(x => x.id === myId) + 1;
 
-                // Simulate where THIS attempt alone ranks among all other players + AI competitors
+                // Simulate where THIS attempt alone ranks among all other players + virtual competitors
                 const simMap = { ...existingMap, [myId]: attemptEntry };
                 const simList = buildMergedList(subKey, simMap);
                 const attemptRank = simList.findIndex(x => x.id === myId) + 1;
