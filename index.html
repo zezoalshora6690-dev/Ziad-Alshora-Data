@@ -83,7 +83,7 @@
             padding: 20px 16px;
         }
 
-        /* Static Top Header Card (Stays at the top, does NOT follow scroll) */
+        /* Static Top Header Card (Does NOT stick/follow scroll) */
         .header-card {
             position: relative;
             background: var(--card-bg);
@@ -353,25 +353,71 @@
             padding: 18px 20px;
             margin-bottom: 20px;
             display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .stats-top-row {
+            display: flex;
             justify-content: space-between;
             align-items: center;
             flex-wrap: wrap;
-            gap: 14px;
+            gap: 10px;
+        }
+
+        .player-badge-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 6px;
+        }
+
+        .player-pill {
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.28);
+            color: #ffffff;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .edit-name-btn {
+            background: rgba(251, 191, 36, 0.22);
+            border: 1px solid rgba(251, 191, 36, 0.65);
+            color: #fde68a;
+            padding: 4px 11px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .edit-name-btn:hover {
+            background: rgba(251, 191, 36, 0.36);
+            transform: translateY(-1px);
         }
 
         .stats-grid {
             display: flex;
             flex-wrap: wrap;
             gap: 10px;
+            align-items: stretch;
         }
 
         .stat-chip {
             background: rgba(255, 255, 255, 0.13);
             border: 1px solid rgba(255, 255, 255, 0.2);
-            padding: 8px 14px;
+            padding: 9px 14px;
             border-radius: 14px;
             text-align: center;
-            min-width: 85px;
+            min-width: 92px;
+            flex: 1;
         }
 
         .stat-chip .val {
@@ -379,11 +425,41 @@
             font-weight: 900;
             color: #fbbf24;
             display: block;
+            line-height: 1.3;
         }
 
         .stat-chip .lbl {
             font-size: 0.72rem;
-            opacity: 0.92;
+            opacity: 0.94;
+            font-weight: 700;
+        }
+
+        /* Interactive "إظهار ترتيبك" button right beside stats chips */
+        .rank-chip-btn {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.32), rgba(217, 119, 6, 0.42));
+            border: 2px solid #fbbf24;
+            color: #ffffff;
+            cursor: pointer;
+            transition: all 0.22s ease;
+            box-shadow: 0 4px 14px rgba(245, 158, 11, 0.25);
+            min-width: 118px;
+        }
+
+        .rank-chip-btn:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.5), rgba(217, 119, 6, 0.58));
+            box-shadow: 0 8px 20px rgba(245, 158, 11, 0.38);
+        }
+
+        .rank-chip-btn .val {
+            color: #fef08a;
+            font-size: 1.05rem;
+        }
+
+        .rank-chip-btn .lbl {
+            color: #ffffff;
+            opacity: 1;
+            font-weight: 800;
         }
 
         .topic-btn {
@@ -409,6 +485,7 @@
             flex-wrap: wrap;
             gap: 14px;
             align-items: center;
+            justify-content: space-between;
             background: var(--bg-color);
             border: 1px solid var(--border);
             padding: 14px 16px;
@@ -416,16 +493,13 @@
             margin-bottom: 20px;
         }
 
-        .select-input {
-            background: var(--card-bg);
-            border: 1px solid var(--border);
-            color: var(--text-main);
-            padding: 9px 13px;
-            border-radius: 11px;
+        .full-bank-pill {
+            font-weight: 800;
             font-size: 0.88rem;
-            font-weight: 700;
-            outline: none;
-            cursor: pointer;
+            color: var(--primary);
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
         }
 
         .modes-grid {
@@ -735,6 +809,20 @@
             justify-content: center;
         }
 
+        .rank-result-banner {
+            background: linear-gradient(125deg, #0b3f46, var(--primary));
+            color: #ffffff;
+            border: 2px solid var(--accent);
+            border-radius: 16px;
+            padding: 13px 16px;
+            margin: 14px auto;
+            max-width: 560px;
+            font-weight: 800;
+            font-size: 0.96rem;
+            line-height: 1.6;
+            box-shadow: 0 8px 20px rgba(15, 118, 110, 0.18);
+        }
+
         .metrics-row {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
@@ -748,6 +836,231 @@
             border-radius: 14px;
             padding: 12px;
             text-align: center;
+        }
+
+        /* ==================== LEADERBOARD ==================== */
+        .leaderboard-box {
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 22px;
+        }
+
+        .lb-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .lb-title {
+            font-size: 1.06rem;
+            font-weight: 900;
+            color: var(--primary);
+        }
+
+        .sync-pill {
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 4px 11px;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .sync-pill.online {
+            background: var(--success-soft);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .sync-pill.local {
+            background: var(--accent-soft);
+            color: #d97706;
+            border: 1px solid var(--accent);
+        }
+
+        [data-theme="dark"] .sync-pill.local {
+            color: var(--accent);
+        }
+
+        .lb-note {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .lb-list {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .lb-row {
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            border-radius: 15px;
+            padding: 12px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            transition: transform 0.2s ease;
+        }
+
+        .lb-row.top-1 {
+            border-color: #f59e0b;
+            background: linear-gradient(135deg, var(--card-bg), rgba(245, 158, 11, 0.14));
+        }
+
+        .lb-row.top-2 {
+            border-color: #94a3b8;
+            background: linear-gradient(135deg, var(--card-bg), rgba(148, 163, 184, 0.12));
+        }
+
+        .lb-row.top-3 {
+            border-color: #d97706;
+            background: linear-gradient(135deg, var(--card-bg), rgba(180, 83, 9, 0.10));
+        }
+
+        .lb-row.me {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 0 2px rgba(15, 118, 110, 0.2);
+        }
+
+        .lb-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 170px;
+            flex: 1;
+        }
+
+        .lb-rank-badge {
+            min-width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1rem;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .lb-name {
+            font-weight: 900;
+            font-size: 0.96rem;
+            color: var(--text-main);
+            word-break: break-word;
+        }
+
+        .me-tag {
+            background: var(--primary);
+            color: #ffffff;
+            font-size: 0.68rem;
+            font-weight: 900;
+            padding: 2px 8px;
+            border-radius: 999px;
+            margin-right: 6px;
+        }
+
+        .lb-stats {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .lb-stat-pill {
+            background: var(--bg-color);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            font-weight: 800;
+            color: var(--text-main);
+            white-space: nowrap;
+        }
+
+        .lb-stat-pill.score {
+            color: var(--primary);
+            border-color: rgba(15, 118, 110, 0.35);
+            font-weight: 900;
+        }
+
+        .lb-my-summary {
+            background: linear-gradient(125deg, #0b3f46, var(--primary));
+            color: #ffffff;
+            border-radius: 18px;
+            padding: 16px 18px;
+            margin-bottom: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        /* ==================== NAME PROMPT MODAL ==================== */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 999;
+            background: rgba(8, 18, 27, 0.65);
+            backdrop-filter: blur(6px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-card {
+            background: var(--card-bg);
+            border: 2px solid var(--primary);
+            border-radius: 24px;
+            padding: 28px 22px;
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        }
+
+        .modal-input {
+            width: 100%;
+            background: var(--bg-color);
+            border: 2px solid var(--border);
+            border-radius: 14px;
+            padding: 13px 16px;
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-align: center;
+            outline: none;
+            margin-top: 14px;
+            margin-bottom: 8px;
+            transition: border-color 0.2s ease;
+        }
+
+        .modal-input:focus {
+            border-color: var(--primary);
+        }
+
+        .modal-error {
+            color: var(--danger);
+            font-size: 0.82rem;
+            font-weight: 800;
+            min-height: 20px;
+            margin-bottom: 10px;
         }
 
         .review-card {
@@ -800,6 +1113,9 @@
             .header-card, .main-card { padding: 16px; border-radius: 18px; }
             .q-text { font-size: 1.02rem; }
             .entry-big-btn { padding: 26px 18px; }
+            .stat-chip { min-width: calc(50% - 6px); }
+            .rank-chip-btn { min-width: 100%; }
+            .lb-row { padding: 11px 12px; }
         }
     </style>
 </head>
@@ -834,7 +1150,7 @@
             <!-- ==================== VIEW 0: SUBJECT SELECTION (2 SUBJECTS) ==================== -->
             <div id="subjectView" class="entry-wrapper">
                 <div class="entry-heading">اختر المادة الدراسية</div>
-                <div class="entry-sub">حدد المادة التي تريد المراجعة أو الاختبار عليها</div>
+                <div class="entry-sub">حدد المادة التي تريد المراجعة أو الاختبار والمنافسة عليها</div>
 
                 <div class="entry-buttons-grid">
                     <button class="entry-big-btn primary-card-btn" onclick="selectSubject('economics')">
@@ -866,13 +1182,13 @@
                         <button class="entry-big-btn accent-card-btn" onclick="openTrainingMode()">
                             <span class="entry-btn-icon">🧠</span>
                             <span class="entry-btn-title">وضع بصمج من هنا</span>
-                            <span class="entry-btn-desc" id="browseModeDesc">استعراض الأسئلة مع تحديد الإجابة باللون الأخضر</span>
+                            <span class="entry-btn-desc" id="browseModeDesc">استعراض الأسئلة والإجابات متعلّمة بالأخضر جاهزة</span>
                         </button>
 
                         <button class="entry-big-btn primary-card-btn" onclick="openQuizLobby()">
                             <span class="entry-btn-icon">🎯</span>
                             <span class="entry-btn-title">وضع اختبر نفسك</span>
-                            <span class="entry-btn-desc">اختبارات شاملة وتقييم فوري وتقرير درجات</span>
+                            <span class="entry-btn-desc">اختبار على كامل البنك + ترتيبك وسط صحابك</span>
                         </button>
                     </div>
                 </div>
@@ -908,10 +1224,18 @@
                 </div>
 
                 <div class="stats-banner">
-                    <div>
-                        <div style="font-size: 1.1rem; font-weight: 900;" id="quizBannerTitle">🤖 بنك الأسئلة</div>
-                        <div style="font-size: 0.82rem; opacity: 0.92;">إجمالي الأسئلة المتاحة دفعة واحدة: <strong id="totalQsBadge">0</strong> سؤال</div>
+                    <div class="stats-top-row">
+                        <div>
+                            <div style="font-size: 1.1rem; font-weight: 900;" id="quizBannerTitle">🤖 بنك الأسئلة</div>
+                            <div style="font-size: 0.82rem; opacity: 0.92;">الاختبار على جميع الأسئلة دفعة واحدة: <strong id="totalQsBadge">0</strong> سؤال</div>
+                            <div class="player-badge-row">
+                                <span class="player-pill">👤 المتسابق: <strong id="activePlayerName">—</strong></span>
+                                <button class="edit-name-btn" onclick="openNameModal(true)">✏️ تغيير الاسم</button>
+                            </div>
+                        </div>
+                        <div id="lobbySyncBadge" class="sync-pill local">🟡 جاري التحقق...</div>
                     </div>
+
                     <div class="stats-grid">
                         <div class="stat-chip">
                             <span class="val" id="statSolved">0</span>
@@ -929,19 +1253,15 @@
                             <span class="val" id="statWrong">0</span>
                             <span class="lbl">أخطاء للمراجعة</span>
                         </div>
+                        <button type="button" class="stat-chip rank-chip-btn" onclick="openLeaderboard()">
+                            <span class="val" id="statRankVal">🏆 #—</span>
+                            <span class="lbl">إظهار ترتيبك</span>
+                        </button>
                     </div>
                 </div>
 
                 <div class="settings-row">
-                    <div style="display: flex; align-items: center; gap: 10px; flex: 1; min-width: 220px;">
-                        <label style="font-weight: 800; font-size: 0.9rem; white-space: nowrap;">📊 عدد الأسئلة في الاختبار:</label>
-                        <select id="qLimitSelect" class="select-input" style="flex: 1;">
-                            <option value="10">10 أسئلة (سريع)</option>
-                            <option value="25" selected>25 سؤال (متوسط)</option>
-                            <option value="50">50 سؤال (مراجعة مكثفة)</option>
-                            <option value="all">جميع الأسئلة مرة واحدة</option>
-                        </select>
-                    </div>
+                    <span class="full-bank-pill" id="fullBankNote">📋 الاختبار يشمل كل الأسئلة مرة واحدة</span>
                     <label style="display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.88rem; cursor: pointer;">
                         <input type="checkbox" id="shuffleCheck" checked style="width: 18px; height: 18px; accent-color: var(--primary);">
                         🔀 ترتيب عشوائي للأسئلة
@@ -955,23 +1275,40 @@
                 <div class="modes-grid">
                     <button class="mode-card" onclick="startSession('training')">
                         <div class="mode-title"><span>🎓 اختبار تفاعلي بتصحيح فوري</span><span>←</span></div>
-                        <div class="mode-desc">بدون ضغط وقت؛ يعرض الإجابة الصحيحة فوراً مع حساب استغرقت كام ثانية في كل سؤال.</div>
+                        <div class="mode-desc">على كامل البنك بدون ضغط وقت؛ يعرض الإجابة فوراً ويسجّل نتيجتك وترتيبك في اللوحة.</div>
                     </button>
 
                     <button class="mode-card accent" onclick="startSession('timed_exam')">
                         <div class="mode-title"><span>📝 امتحان شامل بوقت كلي</span><span>←</span></div>
-                        <div class="mode-desc">محاكاة امتحان الفاينل بوقت إجمالي وتقرير درجات وتحليل زمني مفصل في النهاية.</div>
-                    </button>
-
-                    <button class="mode-card accent" onclick="startSession('speed_blitz')">
-                        <div class="mode-title"><span>⚡ تحدي السرعة (60 ثانية)</span><span>←</span></div>
-                        <div class="mode-desc">جاوب على أكبر عدد ممكن من الأسئلة خلال 60 ثانية وحقق أعلى سلسلة إجابات صحيحة!</div>
+                        <div class="mode-desc">محاكاة امتحان الفاينل على كل الأسئلة بوقت إجمالي وتقرير درجات وترتيبك وسط صحابك.</div>
                     </button>
 
                     <button class="mode-card" onclick="startSession('wrong_review')">
                         <div class="mode-title"><span>🔁 اختبرني في أخطائي (<span id="wrongModeBadge">0</span>)</span><span>←</span></div>
-                        <div class="mode-desc">يعرض الأسئلة التي أخطأت فيها سابقاً فقط حتى تتقنها بنسبة 100%.</div>
+                        <div class="mode-desc">للمراجعة فقط على الأسئلة التي أخطأت فيها سابقاً (لا يغيّر ترتيبك في لوحة الصدارة).</div>
                     </button>
+                </div>
+            </div>
+
+            <!-- ==================== VIEW 3B: FULL LEADERBOARD VIEW ==================== -->
+            <div id="leaderboardView" class="hidden">
+                <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+                    <span style="font-weight: 900; color: var(--primary); font-size: 1.08rem;" id="lbViewHeading">🏆 لوحة ترتيب المتنافسين</span>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="pill-btn" onclick="refreshLeaderboardViews(true)">🔄 تحديث الترتيب</button>
+                        <button class="action-btn" onclick="goBackFromLeaderboard()" style="padding: 8px 14px;">← رجوع</button>
+                    </div>
+                </div>
+
+                <div id="lbMySummaryCard" class="lb-my-summary"></div>
+
+                <div class="leaderboard-box" style="margin-bottom: 0;">
+                    <div class="lb-header">
+                        <span class="lb-title" id="lbTotalCountTitle">👥 جميع المشاركين</span>
+                        <span id="lbSyncBadge" class="sync-pill local">🟡 جاري التحقق...</span>
+                    </div>
+                    <div class="lb-note">الترتيب حسب أعلى عدد إجابات صحيحة، وعند التساوي يكون الأسرع في الوقت الكلي هو الأعلى.</div>
+                    <div id="leaderboardFullContainer" class="lb-list"></div>
                 </div>
             </div>
 
@@ -980,7 +1317,7 @@
                 <div class="session-hud">
                     <div class="hud-box">
                         <div class="hud-lbl">📌 السؤال</div>
-                        <div class="hud-val" id="hudProgress">1 / 25</div>
+                        <div class="hud-val" id="hudProgress">1 / 100</div>
                     </div>
                     <div class="hud-box" id="hudQTimerBox">
                         <div class="hud-lbl">⏱️ وقت السؤال</div>
@@ -1037,13 +1374,15 @@
                     <h3 id="resTitle" style="color: var(--primary); font-size: 1.25rem; margin-bottom: 4px;">النتيجة النهائية</h3>
                     <p id="resSub" style="font-size: 0.88rem; color: var(--text-muted);"></p>
 
+                    <div class="rank-result-banner" id="resRankBanner">جاري حساب ترتيبك...</div>
+
                     <div class="metrics-row">
                         <div class="metric-box">
                             <div style="font-size: 0.76rem; color: var(--text-muted);">✅ صحيحة</div>
                             <div style="font-size: 1.18rem; font-weight: 900; color: var(--success);" id="resCorrect">0</div>
                         </div>
                         <div class="metric-box">
-                            <div style="font-size: 0.76rem; color: var(--text-muted);">❌ خاطئة</div>
+                            <div style="font-size: 0.76rem; color: var(--text-muted);">❌ خاطئة / متروكة</div>
                             <div style="font-size: 1.18rem; font-weight: 900; color: var(--danger);" id="resWrong">0</div>
                         </div>
                         <div class="metric-box">
@@ -1061,6 +1400,18 @@
                         <button class="action-btn" id="retryWrongBtn" onclick="retrySessionWrongs()" style="background: linear-gradient(135deg, #ef4444, #dc2626);">🔁 أعد أخطاء الجلسة</button>
                         <button class="pill-btn" onclick="backToModeSelect()">← رجوع</button>
                     </div>
+                </div>
+
+                <!-- LIVE FULL LEADERBOARD RIGHT AFTER EVERY TEST -->
+                <div class="leaderboard-box">
+                    <div class="lb-header">
+                        <span class="lb-title">🏆 الترتيب الكامل لكل الناس</span>
+                        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                            <span id="resSyncBadge" class="sync-pill local">🟡 جاري التحقق...</span>
+                            <button class="pill-btn" style="padding: 5px 11px; font-size: 0.78rem;" onclick="refreshLeaderboardViews(true)">🔄 تحديث</button>
+                        </div>
+                    </div>
+                    <div id="resultsLeaderboardContainer" class="lb-list"></div>
                 </div>
 
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
@@ -1104,7 +1455,36 @@
         </div>
     </div>
 
+    <!-- ==================== NAME PROMPT MODAL ==================== -->
+    <div id="nameModal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div style="font-size: 2.5rem; margin-bottom: 6px;">🏆</div>
+            <h3 style="color: var(--primary); font-size: 1.25rem; font-weight: 900;">اكتب اسمك عشان تدخل المنافسة</h3>
+            <p style="font-size: 0.86rem; color: var(--text-muted); font-weight: 700; margin-top: 6px; line-height: 1.6;">
+                اسمك هيظهر لكل صحابك في لوحة الترتيب بعد كل اختبار عشان تشوف ترتيبك الكام!
+            </p>
+            <input
+                type="text"
+                id="playerNameInput"
+                class="modal-input"
+                maxlength="28"
+                placeholder="مثال: زياد الشورى"
+                onkeydown="if(event.key==='Enter') submitPlayerName()"
+            >
+            <div id="nameModalError" class="modal-error"></div>
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                <button class="action-btn" style="flex: 1; min-width: 140px;" onclick="submitPlayerName()">✅ حفظ وابدأ</button>
+                <button class="pill-btn" onclick="closeNameModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
     <script>
+        /* =========================================================================
+           0. CLOUD LEADERBOARD CONFIG (FIREBASE REALTIME DATABASE)
+           ========================================================================= */
+        const FIREBASE_DB_URL = "https://zezo-4674b-default-rtdb.firebaseio.com";
+
         /* =========================================================================
            1. ECONOMICS QUESTION BANK (ALL 161 QUESTIONS)
            ========================================================================= */
@@ -1534,7 +1914,327 @@
         };
 
         /* =========================================================================
-           4. STATE & NAVIGATION (WITH MOBILE BACK BUTTON / HISTORY API SUPPORT)
+           4. PLAYER IDENTITY & LEADERBOARD STORAGE (FIREBASE + LOCAL FALLBACK)
+           ========================================================================= */
+        let cachedLeaderboards = {};
+        let isCloudActive = false;
+        let pendingAfterName = null;
+
+        function getCleanDbUrl() {
+            return (FIREBASE_DB_URL || "").trim().replace(/\/+$/, "");
+        }
+
+        function hasCloudDb() {
+            return getCleanDbUrl().startsWith("https://");
+        }
+
+        function escapeHtml(str) {
+            return String(str || '').replace(/[&<>"']/g, ch => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            }[ch]));
+        }
+
+        function getPlayerId() {
+            let pid = localStorage.getItem('quiz_player_id');
+            if (!pid) {
+                pid = 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
+                localStorage.setItem('quiz_player_id', pid);
+            }
+            return pid;
+        }
+
+        function getPlayerName() {
+            return (localStorage.getItem('quiz_player_name') || "").trim();
+        }
+
+        function getLocalLbKey(subKey) {
+            return `lb_local_${subKey}`;
+        }
+
+        function loadLocalLeaderboardMap(subKey) {
+            try {
+                const raw = JSON.parse(localStorage.getItem(getLocalLbKey(subKey)) || "{}");
+                return (raw && typeof raw === 'object') ? raw : {};
+            } catch {
+                return {};
+            }
+        }
+
+        function saveLocalLeaderboardMap(subKey, map) {
+            localStorage.setItem(getLocalLbKey(subKey), JSON.stringify(map));
+        }
+
+        function sortLeaderboardEntries(entries) {
+            return [...entries].sort((a, b) => {
+                if ((b.correct || 0) !== (a.correct || 0)) return (b.correct || 0) - (a.correct || 0);
+                if ((a.totalTimeSec || 0) !== (b.totalTimeSec || 0)) return (a.totalTimeSec || 0) - (b.totalTimeSec || 0);
+                return (a.updatedAt || 0) - (b.updatedAt || 0);
+            });
+        }
+
+        function isBetterEntry(candidate, existing) {
+            if (!existing) return true;
+            if ((candidate.correct || 0) > (existing.correct || 0)) return true;
+            if ((candidate.correct || 0) === (existing.correct || 0) && (candidate.totalTimeSec || Infinity) < (existing.totalTimeSec || Infinity)) return true;
+            return false;
+        }
+
+        function mapToSortedList(map) {
+            const list = Object.values(map || {}).filter(x => x && typeof x === 'object' && x.name);
+            return sortLeaderboardEntries(list);
+        }
+
+        async function fetchLeaderboard(subKey) {
+            const localMap = loadLocalLeaderboardMap(subKey);
+            if (!hasCloudDb()) {
+                isCloudActive = false;
+                const list = mapToSortedList(localMap);
+                cachedLeaderboards[subKey] = list;
+                updateSyncBadges();
+                return { list, map: localMap };
+            }
+
+            try {
+                const ctrl = new AbortController();
+                const t = setTimeout(() => ctrl.abort(), 7000);
+                const res = await fetch(`${getCleanDbUrl()}/leaderboard/${subKey}.json`, { signal: ctrl.signal });
+                clearTimeout(t);
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                const data = await res.json();
+                const mergedMap = (data && typeof data === 'object') ? data : {};
+                saveLocalLeaderboardMap(subKey, mergedMap);
+                isCloudActive = true;
+                const list = mapToSortedList(mergedMap);
+                cachedLeaderboards[subKey] = list;
+                updateSyncBadges();
+                return { list, map: mergedMap };
+            } catch {
+                isCloudActive = false;
+                const list = mapToSortedList(localMap);
+                cachedLeaderboards[subKey] = list;
+                updateSyncBadges();
+                return { list, map: localMap };
+            }
+        }
+
+        async function pushLeaderboardEntry(subKey, entry) {
+            const localMap = loadLocalLeaderboardMap(subKey);
+            localMap[entry.id] = entry;
+            saveLocalLeaderboardMap(subKey, localMap);
+
+            if (hasCloudDb()) {
+                try {
+                    const res = await fetch(`${getCleanDbUrl()}/leaderboard/${subKey}/${encodeURIComponent(entry.id)}.json`, {
+                        method: "PUT",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(entry)
+                    });
+                    if (res.ok) isCloudActive = true;
+                } catch {
+                    isCloudActive = false;
+                }
+            }
+            updateSyncBadges();
+        }
+
+        async function syncUpdatedNameToCloud(newName) {
+            const pid = getPlayerId();
+            for (const subKey of Object.keys(subjectsRegistry)) {
+                const localMap = loadLocalLeaderboardMap(subKey);
+                if (localMap[pid]) {
+                    localMap[pid].name = newName;
+                    saveLocalLeaderboardMap(subKey, localMap);
+                    if (hasCloudDb()) {
+                        try {
+                            await fetch(`${getCleanDbUrl()}/leaderboard/${subKey}/${encodeURIComponent(pid)}.json`, {
+                                method: "PATCH",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify({ name: newName })
+                            });
+                        } catch {}
+                    }
+                }
+            }
+        }
+
+        function updateSyncBadges() {
+            const online = isCloudActive && hasCloudDb();
+            const text = online
+                ? "🟢 متصل أونلاين — كل الدفعة"
+                : (hasCloudDb() ? "🟡 تعذر الاتصال — محفوظ محلياً" : "🟡 محلي مؤقت (أضف رابط Firebase)");
+
+            ['lobbySyncBadge', 'lbSyncBadge', 'resSyncBadge'].forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.className = `sync-pill ${online ? 'online' : 'local'}`;
+                el.innerText = text;
+            });
+        }
+
+        function getRankMedal(rank) {
+            if (rank === 1) return "🥇";
+            if (rank === 2) return "🥈";
+            if (rank === 3) return "🥉";
+            return `#${rank}`;
+        }
+
+        function renderLeaderboardList(containerId, list) {
+            const el = document.getElementById(containerId);
+            if (!el) return;
+
+            if (!list || list.length === 0) {
+                el.innerHTML = `<div style="text-align:center; padding:22px; color:var(--text-muted); font-weight:800;">
+                    لسه محدش خلّص اختبار في المادة دي... ابدأ دلوقتي وخليك الأول على الدفعة! 🔥
+                </div>`;
+                return;
+            }
+
+            const myId = getPlayerId();
+            el.innerHTML = list.map((item, idx) => {
+                const rank = idx + 1;
+                const isMe = item.id === myId;
+                const topCls = rank <= 3 ? `top-${rank}` : '';
+                return `
+                    <div class="lb-row ${topCls} ${isMe ? 'me' : ''}">
+                        <div class="lb-left">
+                            <span class="lb-rank-badge">${getRankMedal(rank)}</span>
+                            <div style="min-width:0;">
+                                <div class="lb-name">
+                                    ${escapeHtml(item.name)}
+                                    ${isMe ? '<span class="me-tag">أنت</span>' : ''}
+                                </div>
+                                <div style="font-size:0.74rem; color:var(--text-muted); font-weight:700;">
+                                    الترتيب #${rank} من ${list.length}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lb-stats">
+                            <span class="lb-stat-pill score">✅ ${item.correct} / ${item.total} (${item.pct}%)</span>
+                            <span class="lb-stat-pill">⏱️ ${formatMMSS(item.totalTimeSec || 0)}</span>
+                            <span class="lb-stat-pill">⚡ ${item.avgTimeSec || 0}ث/س</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function updateLobbyRankChip(list) {
+            const el = document.getElementById('statRankVal');
+            if (!el) return;
+            const myId = getPlayerId();
+            const myIdx = (list || []).findIndex(x => x.id === myId);
+            if (myIdx >= 0) {
+                el.innerText = `${getRankMedal(myIdx + 1)} #${myIdx + 1} من ${list.length}`;
+            } else if (list && list.length > 0) {
+                el.innerText = `🏆 ${list.length} متنافس`;
+            } else {
+                el.innerText = "🏆 #—";
+            }
+        }
+
+        function updateMySummaryCard(list) {
+            const card = document.getElementById('lbMySummaryCard');
+            const totalTitle = document.getElementById('lbTotalCountTitle');
+            if (totalTitle) totalTitle.innerText = `👥 جميع المشاركين (${list.length})`;
+            if (!card) return;
+
+            const myName = getPlayerName() || "متسابق";
+            const myId = getPlayerId();
+            const myIdx = list.findIndex(x => x.id === myId);
+
+            if (myIdx >= 0) {
+                const me = list[myIdx];
+                const rank = myIdx + 1;
+                const leader = list[0];
+                const diff = (leader.correct || 0) - (me.correct || 0);
+                const cheer = rank === 1
+                    ? "👑 إنت متصدر الترتيب حالياً! حافظ على القمة"
+                    : (diff > 0
+                        ? `🔥 فرق بينك وبين المركز الأول ${diff} ${diff === 1 ? 'إجابة صحيحة' : 'إجابات صحيحة'}!`
+                        : `⚡ نفس عدد الإجابات الصح مع الأول — الفرق في الوقت بس!`);
+
+                card.innerHTML = `
+                    <div>
+                        <div style="font-size:1.12rem; font-weight:900;">${getRankMedal(rank)} ترتيبك الحالي: #${rank} من أصل ${list.length} طالب</div>
+                        <div style="font-size:0.84rem; opacity:0.92; margin-top:4px;">👤 ${escapeHtml(myName)} • ${cheer}</div>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <div class="stat-chip" style="min-width:88px;"><span class="val">${me.correct}/${me.total}</span><span class="lbl">${me.pct}%</span></div>
+                        <div class="stat-chip" style="min-width:88px;"><span class="val">${formatMMSS(me.totalTimeSec || 0)}</span><span class="lbl">الوقت الكلي</span></div>
+                    </div>
+                `;
+            } else {
+                card.innerHTML = `
+                    <div>
+                        <div style="font-size:1.06rem; font-weight:900;">🏆 أهلاً يا ${escapeHtml(myName)}!</div>
+                        <div style="font-size:0.84rem; opacity:0.92; margin-top:4px;">لسه مسجّلتش نتيجة في المادة دي — خلّص أول اختبار وهيتحط اسمك في الترتيب فوراً!</div>
+                    </div>
+                    <button class="edit-name-btn" style="font-size:0.82rem; padding:7px 14px;" onclick="openQuizLobby()">🎯 ابدأ اختبارك</button>
+                `;
+            }
+        }
+
+        async function refreshLeaderboardViews(showFeedback = false) {
+            if (!currentSubjectKey) return;
+            const { list } = await fetchLeaderboard(currentSubjectKey);
+            updateLobbyRankChip(list);
+            renderLeaderboardList('leaderboardFullContainer', list);
+            updateMySummaryCard(list);
+            renderLeaderboardList('resultsLeaderboardContainer', list);
+            if (showFeedback && !document.getElementById('leaderboardView').classList.contains('hidden')) {
+                // UI updated seamlessly
+            }
+        }
+
+        /* ==================== NAME MODAL ==================== */
+        function openNameModal(isEdit = false, callback = null) {
+            pendingAfterName = callback || null;
+            const input = document.getElementById('playerNameInput');
+            const err = document.getElementById('nameModalError');
+            err.innerText = "";
+            input.value = isEdit ? getPlayerName() : (getPlayerName() || "");
+            document.getElementById('nameModal').classList.remove('hidden');
+            setTimeout(() => input.focus(), 60);
+        }
+
+        function closeNameModal() {
+            pendingAfterName = null;
+            document.getElementById('nameModal').classList.add('hidden');
+        }
+
+        async function submitPlayerName() {
+            const input = document.getElementById('playerNameInput');
+            const err = document.getElementById('nameModalError');
+            const clean = input.value.trim().replace(/\s+/g, ' ');
+
+            if (clean.length < 2) {
+                err.innerText = "من فضلك اكتب اسمك (حرفين على الأقل) عشان يظهر للناس.";
+                return;
+            }
+
+            localStorage.setItem('quiz_player_name', clean);
+            const nameEl = document.getElementById('activePlayerName');
+            if (nameEl) nameEl.innerText = clean;
+
+            document.getElementById('nameModal').classList.add('hidden');
+
+            await syncUpdatedNameToCloud(clean);
+
+            const cb = pendingAfterName;
+            pendingAfterName = null;
+            if (cb) {
+                cb();
+            } else {
+                refreshLeaderboardViews(false);
+            }
+        }
+
+        /* =========================================================================
+           5. STATE & NAVIGATION (WITH MOBILE BACK BUTTON / HISTORY API SUPPORT)
            ========================================================================= */
         let currentSubjectKey = null;
         let lastReport = [];
@@ -1592,7 +2292,7 @@
         }
 
         function hideAllViews() {
-            ['subjectView', 'entryView', 'trainingView', 'quizLobbyView', 'sessionView', 'resultsView', 'browserView', 'essayView'].forEach(id => {
+            ['subjectView', 'entryView', 'trainingView', 'quizLobbyView', 'leaderboardView', 'sessionView', 'resultsView', 'browserView', 'essayView'].forEach(id => {
                 document.getElementById(id).classList.add('hidden');
             });
         }
@@ -1675,7 +2375,12 @@
         }
 
         function openQuizLobby(skipHistory = false) {
-            if (!skipHistory && history.state && (history.state.view === 'resultsView' || history.state.view === 'sessionView')) {
+            if (!skipHistory && !getPlayerName()) {
+                openNameModal(false, () => openQuizLobby(false));
+                return;
+            }
+
+            if (!skipHistory && history.state && (history.state.view === 'resultsView' || history.state.view === 'sessionView' || history.state.view === 'leaderboardView')) {
                 history.back();
                 return;
             }
@@ -1686,9 +2391,8 @@
 
             document.getElementById('quizBannerTitle').innerText = `${sub.icon} بنك أسئلة ${sub.name}`;
             document.getElementById('totalQsBadge').innerText = sub.mcq.length;
-
-            const limitSel = document.getElementById('qLimitSelect');
-            limitSel.options[3].text = `جميع الأسئلة مرة واحدة (${sub.mcq.length} سؤال)`;
+            document.getElementById('fullBankNote').innerText = `📋 الاختبار يشمل كل الأسئلة مرة واحدة (${sub.mcq.length} سؤال)`;
+            document.getElementById('activePlayerName').innerText = getPlayerName() || "—";
 
             document.getElementById('statSolved').innerText = stats.solved;
             const acc = stats.solved > 0 ? Math.round((stats.correct / stats.solved) * 100) : 0;
@@ -1698,14 +2402,52 @@
             document.getElementById('statWrong').innerText = wrongs.length;
             document.getElementById('wrongModeBadge').innerText = wrongs.length;
 
+            const cached = cachedLeaderboards[currentSubjectKey] || mapToSortedList(loadLocalLeaderboardMap(currentSubjectKey));
+            updateLobbyRankChip(cached);
+
             hideAllViews();
             document.getElementById('quizLobbyView').classList.remove('hidden');
             window.scrollTo(0, 0);
             if (!skipHistory) pushView('quizLobbyView');
+
+            fetchLeaderboard(currentSubjectKey).then(({ list }) => updateLobbyRankChip(list));
+        }
+
+        function openLeaderboard(skipHistory = false) {
+            if (!skipHistory && !getPlayerName()) {
+                openNameModal(false, () => openLeaderboard(false));
+                return;
+            }
+            stopTimers();
+            const sub = subjectsRegistry[currentSubjectKey];
+            document.getElementById('lbViewHeading').innerText = `🏆 لوحة الترتيب — ${sub.shortName}`;
+
+            const cached = cachedLeaderboards[currentSubjectKey] || mapToSortedList(loadLocalLeaderboardMap(currentSubjectKey));
+            updateMySummaryCard(cached);
+            renderLeaderboardList('leaderboardFullContainer', cached);
+
+            hideAllViews();
+            document.getElementById('leaderboardView').classList.remove('hidden');
+            window.scrollTo(0, 0);
+            if (!skipHistory) pushView('leaderboardView');
+
+            fetchLeaderboard(currentSubjectKey).then(({ list }) => {
+                updateLobbyRankChip(list);
+                updateMySummaryCard(list);
+                renderLeaderboardList('leaderboardFullContainer', list);
+            });
+        }
+
+        function goBackFromLeaderboard() {
+            if (history.state && history.state.depth > 0) {
+                history.back();
+            } else {
+                openQuizLobby(true);
+            }
         }
 
         /* =========================================================================
-           5. DARK MODE TOGGLE
+           6. DARK MODE TOGGLE
            ========================================================================= */
         function syncThemeButtonUI() {
             const isDark = document.body.getAttribute('data-theme') === 'dark';
@@ -1726,7 +2468,7 @@
         }
 
         /* =========================================================================
-           6. "بصمج من هنا" VIEWS (ANSWERS VISIBLE BY DEFAULT + INLINE GREEN HIGHLIGHT)
+           7. "بصمج من هنا" VIEWS (ANSWERS VISIBLE BY DEFAULT + INLINE GREEN HIGHLIGHT)
            ========================================================================= */
         function openBankBrowser(skipHistory = false) {
             stopTimers();
@@ -1813,7 +2555,7 @@
         }
 
         /* =========================================================================
-           7. TEST ENGINE ("اختبر نفسك")
+           8. TEST ENGINE ("اختبر نفسك" — FULL BANK ONLY)
            ========================================================================= */
         function formatMMSS(sec) {
             const s = Math.max(0, Math.floor(sec));
@@ -1830,6 +2572,11 @@
         }
 
         function startSession(mode, overrideQs = null) {
+            if (!getPlayerName()) {
+                openNameModal(false, () => startSession(mode, overrideQs));
+                return;
+            }
+
             stopTimers();
             const sub = subjectsRegistry[currentSubjectKey];
             const wrongIds = loadSubjectWrongs();
@@ -1844,16 +2591,12 @@
                     return;
                 }
             } else {
+                // Full bank always!
                 pool = [...sub.mcq];
             }
 
             const shouldShuffle = document.getElementById('shuffleCheck').checked;
             if (shouldShuffle) pool = shuffleArr(pool);
-
-            const limitVal = document.getElementById('qLimitSelect').value;
-            if (mode !== 'speed_blitz' && mode !== 'wrong_review' && !overrideQs && limitVal !== 'all') {
-                pool = pool.slice(0, parseInt(limitVal, 10));
-            }
 
             session = {
                 mode,
@@ -1866,7 +2609,7 @@
                 qTimer: null,
                 sTimer: null,
                 nextTimer: null,
-                totalRemSec: mode === 'speed_blitz' ? 60 : Math.max(180, pool.length * 35),
+                totalRemSec: Math.max(180, pool.length * 35),
                 answered: false
             };
 
@@ -1890,7 +2633,7 @@
             const val = document.getElementById('hudTotalTimerVal');
             box.classList.remove('warn');
 
-            if (session.mode === 'timed_exam' || session.mode === 'speed_blitz') {
+            if (session.mode === 'timed_exam') {
                 lbl.innerText = "⏳ الوقت المتبقي";
                 val.innerText = formatMMSS(session.totalRemSec);
                 session.sTimer = setInterval(() => {
@@ -1975,10 +2718,6 @@
                     ? `<span style="color:var(--success);">✅ إجابة صحيحة!</span>`
                     : `<span style="color:var(--danger);">❌ إجابة خاطئة — الإجابة الصحيحة: ${q.opts[q.ans]}</span>`;
                 document.getElementById('feedbackTime').innerText = `⏱️ الوقت: ${sec} ثانية`;
-            } else if (session.mode === 'speed_blitz') {
-                btns[q.ans].classList.add('correct');
-                if (!isOk && btns[selIdx]) btns[selIdx].classList.add('wrong');
-                session.nextTimer = setTimeout(() => nextQuestion(true), 400);
             } else {
                 if (btns[selIdx]) btns[selIdx].classList.add('selected');
                 session.nextTimer = setTimeout(() => nextQuestion(true), 300);
@@ -2049,31 +2788,38 @@
         }
 
         /* =========================================================================
-           8. RESULTS REPORT
+           9. RESULTS REPORT + LIVE RANK CALCULATION
            ========================================================================= */
-        function finishSession(timeUp) {
+        async function finishSession(timeUp) {
             stopTimers();
+            const isFullContest = (session.mode === 'training' || session.mode === 'timed_exam');
             const totalElapsed = Math.max(1, Math.round((Date.now() - session.sStart) / 1000));
             const list = session.answers;
-            const total = list.length || 1;
+            const totalDenom = isFullContest ? session.questions.length : (list.length || 1);
             const okCount = list.filter(a => a.isOk).length;
-            const badCount = list.length - okCount;
-            const pct = Math.round((okCount / total) * 100);
-            const avg = list.length > 0 ? (list.reduce((s, a) => s + a.sec, 0) / list.length).toFixed(1) : 0;
+            const wrongOrSkipped = totalDenom - okCount;
+            const wrongInAnswered = list.length - okCount;
+            const pct = Math.round((okCount / totalDenom) * 100);
+            const avg = list.length > 0 ? Number((list.reduce((s, a) => s + a.sec, 0) / list.length).toFixed(1)) : 0;
 
             document.getElementById('resPercent').innerText = `${pct}%`;
-            document.getElementById('resFraction').innerText = `${okCount} / ${list.length}`;
+            document.getElementById('resFraction').innerText = `${okCount} / ${totalDenom}`;
             document.getElementById('resCorrect').innerText = okCount;
-            document.getElementById('resWrong').innerText = badCount;
+            document.getElementById('resWrong').innerText = wrongOrSkipped;
             document.getElementById('resTotalTime').innerText = formatMMSS(totalElapsed);
             document.getElementById('resAvgTime').innerText = `${avg} ث`;
 
             document.getElementById('resTitle').innerText = timeUp ? "⏰ انتهى الوقت! تقريرك الكامل:" : (pct >= 80 ? "🏆 أداء ممتاز!" : "📊 نتيجة الاختبار");
-            document.getElementById('resSub').innerText = `أجبت على ${list.length} سؤال بمتوسط سرعة ${avg} ثانية للسؤال.`;
+            document.getElementById('resSub').innerText = isFullContest && list.length < totalDenom
+                ? `أجبت على ${list.length} من أصل ${totalDenom} سؤال بمتوسط سرعة ${avg} ثانية للسؤال.`
+                : `أجبت على ${list.length} سؤال بمتوسط سرعة ${avg} ثانية للسؤال.`;
 
             const retryBtn = document.getElementById('retryWrongBtn');
-            if (badCount > 0) retryBtn.classList.remove('hidden');
+            if (wrongInAnswered > 0) retryBtn.classList.remove('hidden');
             else retryBtn.classList.add('hidden');
+
+            const bannerEl = document.getElementById('resRankBanner');
+            bannerEl.innerText = isFullContest ? "⏳ جاري تحديث الترتيب وحساب مركزك..." : "🔁 دي جلسة مراجعة للأخطاء فقط — لا تغيّر ترتيبك في لوحة الصدارة.";
 
             lastReport = list;
             renderReview('all');
@@ -2082,6 +2828,54 @@
             document.getElementById('resultsView').classList.remove('hidden');
             window.scrollTo(0, 0);
             replaceView('resultsView');
+
+            const subKey = currentSubjectKey;
+            const { list: existingList, map: existingMap } = await fetchLeaderboard(subKey);
+
+            if (isFullContest && list.length > 0) {
+                const myId = getPlayerId();
+                const attemptEntry = {
+                    id: myId,
+                    name: getPlayerName() || "متسابق",
+                    correct: okCount,
+                    total: totalDenom,
+                    pct,
+                    totalTimeSec: totalElapsed,
+                    avgTimeSec: avg,
+                    updatedAt: Date.now()
+                };
+
+                const prevEntry = existingMap[myId];
+                const newBest = isBetterEntry(attemptEntry, prevEntry);
+
+                if (newBest) {
+                    await pushLeaderboardEntry(subKey, attemptEntry);
+                    existingMap[myId] = attemptEntry;
+                }
+
+                // Official leaderboard list with everyone's best score
+                const officialList = mapToSortedList(existingMap);
+                cachedLeaderboards[subKey] = officialList;
+                const officialRank = officialList.findIndex(x => x.id === myId) + 1;
+
+                // Simulate where THIS attempt alone ranks among all other players
+                const simMap = { ...existingMap, [myId]: attemptEntry };
+                const simList = mapToSortedList(simMap);
+                const attemptRank = simList.findIndex(x => x.id === myId) + 1;
+
+                if (newBest) {
+                    bannerEl.innerHTML = prevEntry
+                        ? `🚀 رقم قياسي جديد يا ${escapeHtml(attemptEntry.name)}!<br>${getRankMedal(officialRank)} ترتيبك الآن: <strong>#${officialRank}</strong> من أصل <strong>${officialList.length}</strong> طالب`
+                        : `${getRankMedal(officialRank)} مبروك يا ${escapeHtml(attemptEntry.name)}! ترتيبك: <strong>#${officialRank}</strong> من أصل <strong>${officialList.length}</strong> طالب`;
+                } else {
+                    bannerEl.innerHTML = `ترتيبك بالمحاولة دي: <strong>#${attemptRank}</strong> من أصل <strong>${simList.length}</strong><br>${getRankMedal(officialRank)} أعلى ترتيب محفوظ ليك في اللوحة: <strong>#${officialRank}</strong> (${prevEntry.correct}/${prevEntry.total})`;
+                }
+
+                updateLobbyRankChip(officialList);
+                renderLeaderboardList('resultsLeaderboardContainer', officialList);
+            } else {
+                renderLeaderboardList('resultsLeaderboardContainer', existingList);
+            }
         }
 
         function filterReview(type) {
@@ -2125,13 +2919,17 @@
 
         function retrySessionWrongs() {
             const wrongQs = lastReport.filter(a => !a.isOk).map(a => a.q);
-            if (wrongQs.length > 0) startSession('training', wrongQs);
+            if (wrongQs.length > 0) startSession('wrong_review', wrongQs);
         }
 
         /* =========================================================================
-           9. HANDLE HARDWARE / BROWSER BACK BUTTON
+           10. HANDLE HARDWARE / BROWSER BACK BUTTON
            ========================================================================= */
         window.addEventListener('popstate', (event) => {
+            if (!document.getElementById('nameModal').classList.contains('hidden')) {
+                closeNameModal();
+            }
+
             stopTimers();
             const st = event.state;
 
@@ -2163,6 +2961,9 @@
                     break;
                 case 'quizLobbyView':
                     openQuizLobby(true);
+                    break;
+                case 'leaderboardView':
+                    openLeaderboard(true);
                     break;
                 case 'resultsView':
                     if (lastReport.length > 0) {
