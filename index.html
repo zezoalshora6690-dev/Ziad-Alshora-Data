@@ -1075,13 +1075,13 @@
                 <div id="reviewListContainer"></div>
             </div>
 
-            <!-- ==================== VIEW 6: MCQ BANK BROWSER (Inline Green Highlighting) ==================== -->
+            <!-- ==================== VIEW 6: MCQ BANK BROWSER (Answers Shown by Default + Inline Green Highlight) ==================== -->
             <div id="browserView" class="hidden">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
                     <h3 style="color: var(--primary); font-size: 1.08rem;" id="browserTitle">🧠 وضع بصمج من هنا — استعراض البنك</h3>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="pill-btn" onclick="toggleAllBrowserAns(false)">🙈 إخفاء كل الإجابات</button>
                         <button class="pill-btn" onclick="toggleAllBrowserAns(true)">👁️ إظهار كل الإجابات</button>
-                        <button class="pill-btn" onclick="toggleAllBrowserAns(false)">🙈 إخفاء الكل</button>
                         <button class="action-btn" id="browserBackBtn" onclick="goBackFromBrowser()" style="padding: 8px 14px;">← رجوع</button>
                     </div>
                 </div>
@@ -1093,8 +1093,8 @@
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
                     <h3 style="color: var(--primary); font-size: 1.08rem;">✍️ مقالي أو مسائل (4 أسئلة)</h3>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-                        <button class="pill-btn" onclick="toggleAllEssays(true)">👁️ إظهار كل الحلول</button>
                         <button class="pill-btn" onclick="toggleAllEssays(false)">🙈 إخفاء الحلول</button>
+                        <button class="pill-btn" onclick="toggleAllEssays(true)">👁️ إظهار كل الحلول</button>
                         <button class="action-btn" onclick="openTrainingMode()" style="padding: 8px 14px;">← رجوع</button>
                     </div>
                 </div>
@@ -1518,7 +1518,7 @@
                 shortName: "Economics",
                 icon: "📈",
                 desc: "بنك المراجعة النهائية الشامل • 161 سؤال MCQ + المقالي والمسائل",
-                browseDesc: "مقالي أو مسائل • استعراض أسئلة MCQ بتلوين الإجابة باللون الأخضر",
+                browseDesc: "مقالي أو مسائل • استعراض الأسئلة والإجابات متعلّمة بالأخضر جاهزة",
                 mcq: economicsMCQ,
                 essays: economicsEssays
             },
@@ -1527,14 +1527,14 @@
                 shortName: "General Risk",
                 icon: "🛡️",
                 desc: "بنك المراجعة النهائية • 100 سؤال MCQ وصح/خطأ بالإجابات النموذجية",
-                browseDesc: "استعراض الـ 100 سؤال كاملين مع تحديد الإجابة باللون الأخضر",
+                browseDesc: "استعراض الـ 100 سؤال كاملين والإجابات متعلّمة بالأخضر جاهزة",
                 mcq: generalRiskMCQ,
                 essays: []
             }
         };
 
         /* =========================================================================
-           4. STATE & NAVIGATION
+           4. STATE & NAVIGATION (WITH MOBILE BACK BUTTON / HISTORY API SUPPORT)
            ========================================================================= */
         let currentSubjectKey = null;
         let lastReport = [];
@@ -1549,6 +1549,7 @@
             sStart: 0,
             qTimer: null,
             sTimer: null,
+            nextTimer: null,
             totalRemSec: 600,
             answered: false
         };
@@ -1569,13 +1570,38 @@
             return JSON.parse(localStorage.getItem(getSubjectWrongKey()) || '[]');
         }
 
+        function pushView(view) {
+            const currentDepth = (history.state && typeof history.state.depth === 'number') ? history.state.depth : 0;
+            const stateObj = { view, subject: currentSubjectKey, depth: currentDepth + 1 };
+            const hash = `#${view}${currentSubjectKey ? '-' + currentSubjectKey : ''}`;
+            history.pushState(stateObj, '', hash);
+        }
+
+        function replaceView(view) {
+            const currentDepth = (history.state && typeof history.state.depth === 'number') ? history.state.depth : 0;
+            const stateObj = { view, subject: currentSubjectKey, depth: currentDepth };
+            const hash = `#${view}${currentSubjectKey ? '-' + currentSubjectKey : ''}`;
+            history.replaceState(stateObj, '', hash);
+        }
+
+        function applySubjectHeader(subKey) {
+            const sub = subjectsRegistry[subKey];
+            document.getElementById('headerTitle').innerText = `بنك أسئلة ${sub.name}`;
+            document.getElementById('headerSub').innerText = sub.desc;
+            document.getElementById('changeSubjectBtn').classList.remove('hidden');
+        }
+
         function hideAllViews() {
             ['subjectView', 'entryView', 'trainingView', 'quizLobbyView', 'sessionView', 'resultsView', 'browserView', 'essayView'].forEach(id => {
                 document.getElementById(id).classList.add('hidden');
             });
         }
 
-        function goToSubjectSelect() {
+        function goToSubjectSelect(skipHistory = false) {
+            if (!skipHistory && history.state && history.state.depth > 0) {
+                history.go(-history.state.depth);
+                return;
+            }
             stopTimers();
             currentSubjectKey = null;
             document.getElementById('headerTitle').innerText = "منصة بنوك الأسئلة والمراجعة النهائية";
@@ -1583,56 +1609,76 @@
             document.getElementById('changeSubjectBtn').classList.add('hidden');
             hideAllViews();
             document.getElementById('subjectView').classList.remove('hidden');
+            window.scrollTo(0, 0);
+            if (!skipHistory) {
+                history.replaceState({ view: 'subjectView', subject: null, depth: 0 }, '', '#home');
+            }
         }
 
         function selectSubject(subKey) {
             stopTimers();
             currentSubjectKey = subKey;
-            const sub = subjectsRegistry[subKey];
-
-            document.getElementById('headerTitle').innerText = `بنك أسئلة ${sub.name}`;
-            document.getElementById('headerSub').innerText = sub.desc;
-            document.getElementById('changeSubjectBtn').classList.remove('hidden');
-
-            backToModeSelect();
+            applySubjectHeader(subKey);
+            backToModeSelect(false);
         }
 
-        function backToModeSelect() {
+        function backToModeSelect(skipHistory = false) {
+            if (!skipHistory && history.state && history.state.view !== 'subjectView' && history.state.depth > 1) {
+                history.go(-(history.state.depth - 1));
+                return;
+            }
             stopTimers();
-            if (!currentSubjectKey) {
-                goToSubjectSelect();
+            if (!currentSubjectKey || !subjectsRegistry[currentSubjectKey]) {
+                goToSubjectSelect(skipHistory);
                 return;
             }
             const sub = subjectsRegistry[currentSubjectKey];
+            applySubjectHeader(currentSubjectKey);
             document.getElementById('activeSubjectBadge').innerText = `${sub.icon} ${sub.name}`;
             document.getElementById('entrySubjectDesc').innerText = sub.desc;
             document.getElementById('browseModeDesc').innerText = sub.browseDesc;
 
             hideAllViews();
             document.getElementById('entryView').classList.remove('hidden');
+            window.scrollTo(0, 0);
+            if (!skipHistory) pushView('entryView');
         }
 
-        function openTrainingMode() {
+        function openTrainingMode(skipHistory = false) {
+            if (!skipHistory && history.state && (history.state.view === 'essayView' || history.state.view === 'browserView')) {
+                history.back();
+                return;
+            }
             stopTimers();
             const sub = subjectsRegistry[currentSubjectKey];
             if (!sub.essays || sub.essays.length === 0) {
-                openBankBrowser();
+                openBankBrowser(skipHistory);
                 return;
             }
             hideAllViews();
             document.getElementById('trainingView').classList.remove('hidden');
+            window.scrollTo(0, 0);
+            if (!skipHistory) pushView('trainingView');
         }
 
         function goBackFromBrowser() {
+            if (history.state && history.state.depth > 0) {
+                history.back();
+                return;
+            }
             const sub = subjectsRegistry[currentSubjectKey];
             if (sub && sub.essays && sub.essays.length > 0) {
-                openTrainingMode();
+                openTrainingMode(true);
             } else {
-                backToModeSelect();
+                backToModeSelect(true);
             }
         }
 
-        function openQuizLobby() {
+        function openQuizLobby(skipHistory = false) {
+            if (!skipHistory && history.state && (history.state.view === 'resultsView' || history.state.view === 'sessionView')) {
+                history.back();
+                return;
+            }
             stopTimers();
             const sub = subjectsRegistry[currentSubjectKey];
             const stats = loadSubjectStats();
@@ -1654,6 +1700,8 @@
 
             hideAllViews();
             document.getElementById('quizLobbyView').classList.remove('hidden');
+            window.scrollTo(0, 0);
+            if (!skipHistory) pushView('quizLobbyView');
         }
 
         /* =========================================================================
@@ -1678,9 +1726,9 @@
         }
 
         /* =========================================================================
-           6. "بصمج من هنا" VIEWS (INLINE GREEN OPTION HIGHLIGHTING)
+           6. "بصمج من هنا" VIEWS (ANSWERS VISIBLE BY DEFAULT + INLINE GREEN HIGHLIGHT)
            ========================================================================= */
-        function openBankBrowser() {
+        function openBankBrowser(skipHistory = false) {
             stopTimers();
             const sub = subjectsRegistry[currentSubjectKey];
             const letters = ["A", "B", "C", "D"];
@@ -1691,14 +1739,14 @@
                 <div class="essay-card">
                     <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
                         <span class="q-tag">#${i + 1} • ${q.opts.length === 2 ? 'True / False' : 'MCQ'}</span>
-                        <button class="pill-btn" style="padding:5px 12px; font-size:0.8rem;" onclick="toggleBrowserAnswer(${i})">👁️ الإجابة</button>
+                        <button class="pill-btn b-toggle-btn" id="bToggleBtn_${i}" style="padding:5px 12px; font-size:0.8rem;" onclick="toggleBrowserAnswer(${i})">🙈 إخفاء الإجابة</button>
                     </div>
                     <div style="font-weight:800; margin-bottom:12px; direction:ltr; text-align:left; font-size:1.02rem; line-height:1.6;">${q.q}</div>
                     <ul class="browse-opt-list">
                         ${q.opts.map((o, oi) => {
                             const isCorrect = oi === q.ans;
                             return `
-                                <li class="browse-opt-item ${isCorrect ? 'b-correct-target' : ''}" ${isCorrect ? `id="bCorrectOpt_${i}"` : ''}>
+                                <li class="browse-opt-item ${isCorrect ? 'b-correct-target correct-highlight' : ''}" ${isCorrect ? `id="bCorrectOpt_${i}"` : ''}>
                                     <span class="opt-badge">${letters[oi]}</span>
                                     <span style="flex:1;">${o}</span>
                                     ${isCorrect ? '<span class="ans-check">✅</span>' : ''}
@@ -1711,12 +1759,16 @@
 
             hideAllViews();
             document.getElementById('browserView').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
+            window.scrollTo(0, 0);
+            if (!skipHistory) pushView('browserView');
         }
 
         function toggleBrowserAnswer(i) {
             const el = document.getElementById(`bCorrectOpt_${i}`);
-            if (el) el.classList.toggle('correct-highlight');
+            const btn = document.getElementById(`bToggleBtn_${i}`);
+            if (!el) return;
+            const isNowShown = el.classList.toggle('correct-highlight');
+            if (btn) btn.innerText = isNowShown ? '🙈 إخفاء الإجابة' : '👁️ إظهار الإجابة';
         }
 
         function toggleAllBrowserAns(show) {
@@ -1724,9 +1776,12 @@
                 if (show) el.classList.add('correct-highlight');
                 else el.classList.remove('correct-highlight');
             });
+            document.querySelectorAll('.b-toggle-btn').forEach(btn => {
+                btn.innerText = show ? '🙈 إخفاء الإجابة' : '👁️ إظهار الإجابة';
+            });
         }
 
-        function openEssaySection() {
+        function openEssaySection(skipHistory = false) {
             stopTimers();
             const sub = subjectsRegistry[currentSubjectKey];
             if (!sub.essays || sub.essays.length === 0) return;
@@ -1746,6 +1801,8 @@
 
             hideAllViews();
             document.getElementById('essayView').classList.remove('hidden');
+            window.scrollTo(0, 0);
+            if (!skipHistory) pushView('essayView');
         }
 
         function toggleAllEssays(show) {
@@ -1808,12 +1865,20 @@
                 sStart: Date.now(),
                 qTimer: null,
                 sTimer: null,
+                nextTimer: null,
                 totalRemSec: mode === 'speed_blitz' ? 60 : Math.max(180, pool.length * 35),
                 answered: false
             };
 
             hideAllViews();
             document.getElementById('sessionView').classList.remove('hidden');
+            window.scrollTo(0, 0);
+
+            if (history.state && (history.state.view === 'resultsView' || history.state.view === 'sessionView')) {
+                replaceView('sessionView');
+            } else {
+                pushView('sessionView');
+            }
 
             setupTotalTimer();
             renderQuestion();
@@ -1913,10 +1978,10 @@
             } else if (session.mode === 'speed_blitz') {
                 btns[q.ans].classList.add('correct');
                 if (!isOk && btns[selIdx]) btns[selIdx].classList.add('wrong');
-                setTimeout(() => nextQuestion(true), 400);
+                session.nextTimer = setTimeout(() => nextQuestion(true), 400);
             } else {
                 if (btns[selIdx]) btns[selIdx].classList.add('selected');
-                setTimeout(() => nextQuestion(true), 300);
+                session.nextTimer = setTimeout(() => nextQuestion(true), 300);
             }
         }
 
@@ -1978,8 +2043,9 @@
         }
 
         function stopTimers() {
-            if (session.qTimer) clearInterval(session.qTimer);
-            if (session.sTimer) clearInterval(session.sTimer);
+            if (session.qTimer) { clearInterval(session.qTimer); session.qTimer = null; }
+            if (session.sTimer) { clearInterval(session.sTimer); session.sTimer = null; }
+            if (session.nextTimer) { clearTimeout(session.nextTimer); session.nextTimer = null; }
         }
 
         /* =========================================================================
@@ -2014,6 +2080,8 @@
 
             hideAllViews();
             document.getElementById('resultsView').classList.remove('hidden');
+            window.scrollTo(0, 0);
+            replaceView('resultsView');
         }
 
         function filterReview(type) {
@@ -2060,13 +2128,66 @@
             if (wrongQs.length > 0) startSession('training', wrongQs);
         }
 
+        /* =========================================================================
+           9. HANDLE HARDWARE / BROWSER BACK BUTTON
+           ========================================================================= */
+        window.addEventListener('popstate', (event) => {
+            stopTimers();
+            const st = event.state;
+
+            if (!st || !st.view || st.view === 'subjectView') {
+                goToSubjectSelect(true);
+                return;
+            }
+
+            currentSubjectKey = st.subject || null;
+            if (!currentSubjectKey || !subjectsRegistry[currentSubjectKey]) {
+                goToSubjectSelect(true);
+                return;
+            }
+
+            applySubjectHeader(currentSubjectKey);
+
+            switch (st.view) {
+                case 'entryView':
+                    backToModeSelect(true);
+                    break;
+                case 'trainingView':
+                    openTrainingMode(true);
+                    break;
+                case 'browserView':
+                    openBankBrowser(true);
+                    break;
+                case 'essayView':
+                    openEssaySection(true);
+                    break;
+                case 'quizLobbyView':
+                    openQuizLobby(true);
+                    break;
+                case 'resultsView':
+                    if (lastReport.length > 0) {
+                        hideAllViews();
+                        document.getElementById('resultsView').classList.remove('hidden');
+                        window.scrollTo(0, 0);
+                    } else {
+                        openQuizLobby(true);
+                        replaceView('quizLobbyView');
+                    }
+                    break;
+                default:
+                    openQuizLobby(true);
+                    replaceView('quizLobbyView');
+            }
+        });
+
         // Initialize on load
         window.addEventListener('DOMContentLoaded', () => {
             if (localStorage.getItem('econ_theme') === 'dark') {
                 document.body.setAttribute('data-theme', 'dark');
             }
             syncThemeButtonUI();
-            goToSubjectSelect();
+            goToSubjectSelect(true);
+            history.replaceState({ view: 'subjectView', subject: null, depth: 0 }, '', '#home');
         });
     </script>
 </body>
