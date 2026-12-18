@@ -19,7 +19,7 @@
             --text-muted: #526777;
             --border: #d9e4ec;
             --success: #10b981;
-            --success-soft: rgba(16, 185, 129, 0.14);
+            --success-soft: rgba(16, 185, 129, 0.16);
             --danger: #ef4444;
             --danger-soft: rgba(239, 68, 68, 0.14);
             --shadow: 0 10px 30px rgba(15, 31, 41, 0.06);
@@ -39,7 +39,7 @@
             --text-muted: #93a8b8;
             --border: #203445;
             --success: #34d399;
-            --success-soft: rgba(52, 211, 153, 0.16);
+            --success-soft: rgba(52, 211, 153, 0.18);
             --danger: #f87171;
             --danger-soft: rgba(248, 113, 113, 0.16);
             --shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
@@ -83,11 +83,9 @@
             padding: 20px 16px;
         }
 
-        /* Sticky / Top Header Card with Pinned Dark Mode Button */
+        /* Static Top Header Card (Stays at the top, does NOT follow scroll) */
         .header-card {
-            position: sticky;
-            top: 10px;
-            z-index: 100;
+            position: relative;
             background: var(--card-bg);
             border: 1px solid var(--border);
             border-radius: var(--radius-xl);
@@ -99,7 +97,6 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 12px;
-            backdrop-filter: blur(12px);
         }
 
         .brand-info {
@@ -260,7 +257,7 @@
             font-weight: 700;
         }
 
-        /* ==================== TRAINING MODE (CENTERED STACK) ==================== */
+        /* ==================== TRAINING MODE ("بصمج من هنا") ==================== */
         .training-center-box {
             min-height: 50vh;
             display: flex;
@@ -348,7 +345,7 @@
             box-shadow: 0 10px 22px rgba(15, 118, 110, 0.24);
         }
 
-        /* Stats Banner in Quiz Mode */
+        /* Stats Banner in Test Mode */
         .stats-banner {
             background: linear-gradient(125deg, #0b3f46, var(--primary));
             color: #ffffff;
@@ -641,6 +638,60 @@
             text-decoration: line-through;
         }
 
+        /* Browse / Review Mode Options (Green Inline Highlighting) */
+        .browse-opt-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .browse-opt-item {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            padding: 10px 14px;
+            border-radius: 12px;
+            background: var(--card-bg);
+            border: 2px solid var(--border);
+            color: var(--text-main);
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: all 0.2s ease;
+        }
+
+        .browse-opt-item .opt-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+        }
+
+        .browse-opt-item .ans-check {
+            margin-left: auto;
+            color: var(--success);
+            font-weight: 900;
+            font-size: 1rem;
+            display: none;
+        }
+
+        .browse-opt-item.correct-highlight {
+            border-color: var(--success) !important;
+            background: var(--success-soft) !important;
+        }
+
+        .browse-opt-item.correct-highlight .opt-badge {
+            background: var(--success) !important;
+            border-color: var(--success) !important;
+            color: #ffffff !important;
+        }
+
+        .browse-opt-item.correct-highlight .ans-check {
+            display: inline-flex;
+        }
+
         .feedback-panel {
             margin-top: 16px;
             background: var(--card-bg);
@@ -759,7 +810,7 @@
     </div>
 
     <div class="container">
-        <!-- TOP HEADER CARD (PINNED WITH DARK MODE BUTTON) -->
+        <!-- STATIC TOP HEADER CARD (Does NOT stick/follow scroll) -->
         <div class="header-card">
             <div class="brand-info">
                 <div class="brand-icon">📚</div>
@@ -783,7 +834,7 @@
             <!-- ==================== VIEW 0: SUBJECT SELECTION (2 SUBJECTS) ==================== -->
             <div id="subjectView" class="entry-wrapper">
                 <div class="entry-heading">اختر المادة الدراسية</div>
-                <div class="entry-sub">حدد المادة التي تريد المراجعة أو التدريب عليها</div>
+                <div class="entry-sub">حدد المادة التي تريد المراجعة أو الاختبار عليها</div>
 
                 <div class="entry-buttons-grid">
                     <button class="entry-big-btn primary-card-btn" onclick="selectSubject('economics')">
@@ -795,12 +846,12 @@
                     <button class="entry-big-btn accent-card-btn" onclick="selectSubject('general_risk')">
                         <span class="entry-btn-icon">🛡️</span>
                         <span class="entry-btn-title">جينيرال ريسك (General Risk)</span>
-                        <span class="entry-btn-desc">لسه الدكتورة منزلتش البنك</span>
+                        <span class="entry-btn-desc">100 سؤال MCQ وصح/خطأ بالإجابات النموذجية</span>
                     </button>
                 </div>
             </div>
 
-            <!-- ==================== VIEW 1: MODE SELECTION (QUIZ vs TRAINING) ==================== -->
+            <!-- ==================== VIEW 1: MODE SELECTION (بصمج من هنا vs اختبر نفسك) ==================== -->
             <div id="entryView" class="hidden">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px;">
                     <span style="font-weight: 900; color: var(--primary); font-size: 1rem;" id="activeSubjectBadge">📘 المادة المختارة</span>
@@ -812,40 +863,25 @@
                     <div class="entry-sub" id="entrySubjectDesc">بنك الأسئلة الكامل</div>
 
                     <div class="entry-buttons-grid">
+                        <button class="entry-big-btn accent-card-btn" onclick="openTrainingMode()">
+                            <span class="entry-btn-icon">🧠</span>
+                            <span class="entry-btn-title">وضع بصمج من هنا</span>
+                            <span class="entry-btn-desc" id="browseModeDesc">استعراض الأسئلة مع تحديد الإجابة باللون الأخضر</span>
+                        </button>
+
                         <button class="entry-big-btn primary-card-btn" onclick="openQuizLobby()">
                             <span class="entry-btn-icon">🎯</span>
-                            <span class="entry-btn-title">وضع الكويز</span>
+                            <span class="entry-btn-title">وضع اختبر نفسك</span>
                             <span class="entry-btn-desc">اختبارات شاملة وتقييم فوري وتقرير درجات</span>
                         </button>
-
-                        <button class="entry-big-btn accent-card-btn" onclick="openTrainingMode()">
-                            <span class="entry-btn-icon">📚</span>
-                            <span class="entry-btn-title">وضع التدريب</span>
-                            <span class="entry-btn-desc">مقالي أو مسائل • استعراض أسئلة MCQ</span>
-                        </button>
                     </div>
                 </div>
             </div>
 
-            <!-- ==================== VIEW 1B: EMPTY SUBJECT PLACEHOLDER (GENERAL RISK) ==================== -->
-            <div id="emptySubjectView" class="hidden">
-                <div class="entry-wrapper" style="min-height: 46vh;">
-                    <div style="font-size: 3rem; margin-bottom: 10px;">🛡️</div>
-                    <div class="entry-heading">جينيرال ريسك (General Risk)</div>
-                    <div class="entry-sub" style="max-width: 460px; line-height: 1.7;">
-                        بنك أسئلة مادة <strong>General Risk</strong> لسه الدكتورة منزلتش الأسئلة، وأول ما تنزل هتتضاف هنا على طول!
-                    </div>
-                    <div style="display: flex; gap: 10px; flex-wrap: wrap; justify-content: center;">
-                        <button class="action-btn" onclick="selectSubject('economics')">📈 الانتقال لبنك الاقتصاد</button>
-                        <button class="pill-btn" onclick="goToSubjectSelect()">← رجوع لاختيار المادة</button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- ==================== VIEW 2: TRAINING MODE ==================== -->
+            <!-- ==================== VIEW 2: "بصمج من هنا" SUB-MENU (For subjects with essays) ==================== -->
             <div id="trainingView" class="hidden">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-                    <span style="font-weight: 900; color: var(--primary); font-size: 1.05rem;">📚 وضع التدريب</span>
+                    <span style="font-weight: 900; color: var(--primary); font-size: 1.05rem;">🧠 وضع بصمج من هنا</span>
                     <button class="pill-btn" onclick="backToModeSelect()">← رجوع</button>
                 </div>
 
@@ -858,23 +894,23 @@
 
                         <button class="training-item-btn" onclick="openBankBrowser()">
                             <span>📖</span>
-                            <span>أسئلة MCQ (استعراض البنك)</span>
+                            <span>أسئلة MCQ وصح/خطأ (استعراض البنك)</span>
                         </button>
                     </div>
                 </div>
             </div>
 
-            <!-- ==================== VIEW 3: QUIZ MODE LOBBY (NO TOPIC FILTERS, NO PER-Q TIMER) ==================== -->
+            <!-- ==================== VIEW 3: "اختبر نفسك" LOBBY ==================== -->
             <div id="quizLobbyView" class="hidden">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-                    <span style="font-weight: 900; color: var(--primary); font-size: 1.08rem;">🎯 وضع الكويز — جميع أسئلة المادة</span>
+                    <span style="font-weight: 900; color: var(--primary); font-size: 1.08rem;">🎯 وضع اختبر نفسك — جميع أسئلة المادة</span>
                     <button class="pill-btn" onclick="backToModeSelect()">← رجوع</button>
                 </div>
 
                 <div class="stats-banner">
                     <div>
-                        <div style="font-size: 1.1rem; font-weight: 900;" id="quizBannerTitle">🤖 بنك أسئلة الاقتصاد</div>
-                        <div style="font-size: 0.82rem; opacity: 0.92;">إجمالي الأسئلة المتاحة دفعة واحدة: <strong id="totalQsBadge">161</strong> سؤال</div>
+                        <div style="font-size: 1.1rem; font-weight: 900;" id="quizBannerTitle">🤖 بنك الأسئلة</div>
+                        <div style="font-size: 0.82rem; opacity: 0.92;">إجمالي الأسئلة المتاحة دفعة واحدة: <strong id="totalQsBadge">0</strong> سؤال</div>
                     </div>
                     <div class="stats-grid">
                         <div class="stat-chip">
@@ -898,12 +934,12 @@
 
                 <div class="settings-row">
                     <div style="display: flex; align-items: center; gap: 10px; flex: 1; min-width: 220px;">
-                        <label style="font-weight: 800; font-size: 0.9rem; white-space: nowrap;">📊 عدد الأسئلة في الكويز:</label>
+                        <label style="font-weight: 800; font-size: 0.9rem; white-space: nowrap;">📊 عدد الأسئلة في الاختبار:</label>
                         <select id="qLimitSelect" class="select-input" style="flex: 1;">
-                            <option value="10">10 أسئلة (كويز سريع)</option>
-                            <option value="25" selected>25 سؤال (كويز متوسط)</option>
+                            <option value="10">10 أسئلة (سريع)</option>
+                            <option value="25" selected>25 سؤال (متوسط)</option>
                             <option value="50">50 سؤال (مراجعة مكثفة)</option>
-                            <option value="all">جميع الأسئلة مرة واحدة (161 سؤال)</option>
+                            <option value="all">جميع الأسئلة مرة واحدة</option>
                         </select>
                     </div>
                     <label style="display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.88rem; cursor: pointer;">
@@ -913,12 +949,12 @@
                 </div>
 
                 <div style="font-weight: 900; color: var(--primary); font-size: 0.96rem; margin-bottom: 12px;">
-                    اختر نظام الكويز للبدء:
+                    اختر نظام الاختبار للبدء:
                 </div>
 
                 <div class="modes-grid">
                     <button class="mode-card" onclick="startSession('training')">
-                        <div class="mode-title"><span>🎓 كويز تفاعلي بتصحيح فوري</span><span>←</span></div>
+                        <div class="mode-title"><span>🎓 اختبار تفاعلي بتصحيح فوري</span><span>←</span></div>
                         <div class="mode-desc">بدون ضغط وقت؛ يعرض الإجابة الصحيحة فوراً مع حساب استغرقت كام ثانية في كل سؤال.</div>
                     </button>
 
@@ -933,13 +969,13 @@
                     </button>
 
                     <button class="mode-card" onclick="startSession('wrong_review')">
-                        <div class="mode-title"><span>🔁 كويز على أخطائي (<span id="wrongModeBadge">0</span>)</span><span>←</span></div>
+                        <div class="mode-title"><span>🔁 اختبرني في أخطائي (<span id="wrongModeBadge">0</span>)</span><span>←</span></div>
                         <div class="mode-desc">يعرض الأسئلة التي أخطأت فيها سابقاً فقط حتى تتقنها بنسبة 100%.</div>
                     </button>
                 </div>
             </div>
 
-            <!-- ==================== VIEW 4: ACTIVE QUIZ SESSION ==================== -->
+            <!-- ==================== VIEW 4: ACTIVE TEST SESSION ==================== -->
             <div id="sessionView" class="hidden">
                 <div class="session-hud">
                     <div class="hud-box">
@@ -966,7 +1002,7 @@
 
                 <div class="question-box">
                     <div class="q-meta">
-                        <span class="q-tag" id="qSubjectTag">Economics</span>
+                        <span class="q-tag" id="qSubjectTag">Subject</span>
                         <span class="q-tag" id="qTypeTag" style="color: var(--accent);">MCQ</span>
                     </div>
 
@@ -1021,7 +1057,7 @@
                     </div>
 
                     <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;">
-                        <button class="action-btn" onclick="openQuizLobby()">🔄 كويز جديد</button>
+                        <button class="action-btn" onclick="openQuizLobby()">🔄 اختبار جديد</button>
                         <button class="action-btn" id="retryWrongBtn" onclick="retrySessionWrongs()" style="background: linear-gradient(135deg, #ef4444, #dc2626);">🔁 أعد أخطاء الجلسة</button>
                         <button class="pill-btn" onclick="backToModeSelect()">← رجوع</button>
                     </div>
@@ -1039,14 +1075,14 @@
                 <div id="reviewListContainer"></div>
             </div>
 
-            <!-- ==================== VIEW 6: MCQ BANK BROWSER ==================== -->
+            <!-- ==================== VIEW 6: MCQ BANK BROWSER (Inline Green Highlighting) ==================== -->
             <div id="browserView" class="hidden">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 16px;">
-                    <h3 style="color: var(--primary); font-size: 1.08rem;" id="browserTitle">📖 أسئلة MCQ (استعراض البنك)</h3>
+                    <h3 style="color: var(--primary); font-size: 1.08rem;" id="browserTitle">🧠 وضع بصمج من هنا — استعراض البنك</h3>
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                         <button class="pill-btn" onclick="toggleAllBrowserAns(true)">👁️ إظهار كل الإجابات</button>
                         <button class="pill-btn" onclick="toggleAllBrowserAns(false)">🙈 إخفاء الكل</button>
-                        <button class="action-btn" onclick="openTrainingMode()" style="padding: 8px 14px;">← رجوع للتدريب</button>
+                        <button class="action-btn" id="browserBackBtn" onclick="goBackFromBrowser()" style="padding: 8px 14px;">← رجوع</button>
                     </div>
                 </div>
                 <div id="browserListContainer"></div>
@@ -1059,7 +1095,7 @@
                     <div style="display: flex; gap: 8px; flex-wrap: wrap;">
                         <button class="pill-btn" onclick="toggleAllEssays(true)">👁️ إظهار كل الحلول</button>
                         <button class="pill-btn" onclick="toggleAllEssays(false)">🙈 إخفاء الحلول</button>
-                        <button class="action-btn" onclick="openTrainingMode()" style="padding: 8px 14px;">← رجوع للتدريب</button>
+                        <button class="action-btn" onclick="openTrainingMode()" style="padding: 8px 14px;">← رجوع</button>
                     </div>
                 </div>
                 <div id="essayListContainer"></div>
@@ -1368,7 +1404,113 @@
         ];
 
         /* =========================================================================
-           2. SUBJECTS REGISTRY (ECONOMICS + GENERAL RISK)
+           2. GENERAL RISK QUESTION BANK (ALL 100 QUESTIONS WITH MODEL ANSWERS)
+           ========================================================================= */
+        const generalRiskMCQ = [
+            { id: 1, q: "Pure Risk is defined as:", opts: ["An event that offers no opportunity for gain", "The chance that a loss or gain will occur", "A diversifiable risk", "A probability that increases the chance of a benefit"], ans: 0 },
+            { id: 2, q: "All the following are direct losses except:", opts: ["A car is stolen", "A house is damaged", "An apartment requires maintenance after a fire", "A business loses $100,000 in a lawsuit"], ans: 2 },
+            { id: 3, q: "Which of the following is NOT a method of treating negative risk?", opts: ["Accept", "Transfer", "Share", "All of the above are methods"], ans: 3 },
+            { id: 4, q: "A car accident is an example of:", opts: ["Severe risk", "Low-frequency risk", "High-severity, high-frequency risk", "High-frequency, low-severity risk"], ans: 3 },
+            { id: 5, q: "Which of the following statements is false?", opts: ["Risk-takers may choose investments with uncertain returns", "Risk-averse people are generally willing to accept uncertainty for higher returns", "Risk-takers may expect higher risk to offer higher returns", "A and B only"], ans: 1 },
+            { id: 6, q: "Which is generally the most direct method of collecting data about actual behaviour?", opts: ["Direct observation", "Interviews", "Experiments", "Questionnaires"], ans: 0 },
+            { id: 7, q: "A company had 700 workers in each of the past 4 years. During this period, 1,400 workers were injured. What is the annual probability that a particular worker will be injured?", opts: ["20%", "50%", "30%", "None of the above"], ans: 1 },
+            { id: 8, q: "A hospital had 6,000 workers over 5 years, and 300 workers were injured. What is the probability of injury?", opts: ["150", "100", "5%", "10%"], ans: 2 },
+            { id: 9, q: "Two hundred injured workers incurred a total cost of $45,000. What is the average severity per injured worker?", opts: ["$120", "$150", "$90", "$225"], ans: 3 },
+            { id: 10, q: "Which statement is true regarding the importance of risk measurement?", opts: ["Over-insuring may result in unnecessary costs", "Underestimating risk may lead to unbearable costs", "It supports decision-making within the insurance industry", "All of the above"], ans: 3 },
+            { id: 11, q: "Developing new tests to create a loss-control device in order to collect data is called:", opts: ["Interviews", "Experiments", "Questionnaires", "Direct observation"], ans: 1 },
+            { id: 12, q: "The full set of objects, people or situations that are the subject of a study is called:", opts: ["Sample", "Population", "Culture", "Loss frequency"], ans: 1 },
+            { id: 13, q: "Which of the following is an example of high-severity, high-frequency risk?", opts: ["Car accident", "Airplane accident", "Liability risk", "Shoplifting"], ans: 2 },
+            { id: 14, q: "Which method is most useful for collecting information when exploring a new project and understanding people's needs?", opts: ["Direct observation", "Interviews", "Experiments", "Questionnaires"], ans: 1 },
+            { id: 15, q: "Risks are commonly measured in terms of:", opts: ["Pure and speculative", "Objective and subjective", "Severity and frequency", "All of the above"], ans: 2 },
+            { id: 16, q: "Which of the following best describes organizational culture?", opts: ["Shared values, attitudes, goals and practices", "The organization's financial statements only", "The formal organizational chart only", "The personal goals of the manager only"], ans: 0 },
+            { id: 17, q: "Risk culture mainly influences:", opts: ["How decisions are made and how risks are considered", "The organization's office design", "The number of products sold only", "Employee salaries only"], ans: 0 },
+            { id: 18, q: "A strong risk culture means that decisions are made:", opts: ["Without considering possible risks", "By considering risk and reward in an informed way", "Only by the risk manager", "Without consulting employees"], ans: 1 },
+            { id: 19, q: "Which of the following is a characteristic of good risk culture?", opts: ["Hiding problems", "Poor communication", "Open communication", "Avoiding responsibility"], ans: 2 },
+            { id: 20, q: "Which of the following is a characteristic of poor risk culture?", opts: ["Accountability", "Transparency", "Learning from mistakes", "Complacency"], ans: 3 },
+            { id: 21, q: "A reactive organization usually:", opts: ["Identifies issues before they occur", "Addresses issues only after they become apparent", "Encourages early reporting", "Continuously monitors risks"], ans: 1 },
+            { id: 22, q: "Which is an important element in creating a risk-aware culture?", opts: ["Tone from the top", "Hiding information", "Avoiding measurement", "Discouraging employee involvement"], ans: 0 },
+            { id: 23, q: "Which of the following should be aligned with risk management objectives?", opts: ["Incentives and rewards", "Office decoration", "Product colours", "Personal preferences"], ans: 0 },
+            { id: 24, q: "What is the first step in improving risk culture?", opts: ["Prepare an action plan", "Assess the current climate", "Compare expectations", "Ignore survey results"], ans: 1 },
+            { id: 25, q: "After assessing the current climate, the organization should:", opts: ["Analyze the assessment results", "Immediately stop all operations", "Ignore employee feedback", "Avoid identifying weaknesses"], ans: 0 },
+            { id: 26, q: "There is a positive relationship between risk and return, but higher risk does not guarantee higher returns.", opts: ["True", "False"], ans: 0 },
+            { id: 27, q: "Employees and pricing strategy may be considered when identifying an organization's strengths and weaknesses.", opts: ["True", "False"], ans: 0 },
+            { id: 28, q: "Risk should always be accepted, even if it is negative.", opts: ["True", "False"], ans: 1 },
+            { id: 29, q: "Risk may be classified as high, moderate or low in an uncertain environment.", opts: ["True", "False"], ans: 0 },
+            { id: 30, q: "Technology risk may be considered a type of business risk.", opts: ["True", "False"], ans: 0 },
+            { id: 31, q: "The risk management process can help an organization run its projects more smoothly.", opts: ["True", "False"], ans: 0 },
+            { id: 32, q: "Only the risk manager can identify loss exposures.", opts: ["True", "False"], ans: 1 },
+            { id: 33, q: "Loss frequency refers to the probable number of losses during a given time period.", opts: ["True", "False"], ans: 0 },
+            { id: 34, q: "Risk management involves identifying, analyzing and treating risks.", opts: ["True", "False"], ans: 0 },
+            { id: 35, q: "Communication and consultation should take place only after risk treatment.", opts: ["True", "False"], ans: 1 },
+            { id: 36, q: "Foreign exchange rate risk is generally classified as a financial or market risk.", opts: ["True", "False"], ans: 0 },
+            { id: 37, q: "Inflation risk may be classified as a type of financial risk.", opts: ["True", "False"], ans: 0 },
+            { id: 38, q: "Subjective risk depends on a person's judgement or state of mind.", opts: ["True", "False"], ans: 0 },
+            { id: 39, q: "Objective risk concerns uncertainty about a person's state of mind.", opts: ["True", "False"], ans: 1 },
+            { id: 40, q: "There is only one universally accepted definition of risk.", opts: ["True", "False"], ans: 1 },
+            { id: 41, q: "Risk control refers to techniques that reduce the frequency or severity of losses.", opts: ["True", "False"], ans: 0 },
+            { id: 42, q: "A risk management platform may make the risk identification process easier.", opts: ["True", "False"], ans: 0 },
+            { id: 43, q: "SWOT stands for Strategy, Weakness, Opinion and Threat.", opts: ["True", "False"], ans: 1 },
+            { id: 44, q: "Selecting appropriate techniques for treating loss exposures is part of the risk management process.", opts: ["True", "False"], ans: 0 },
+            { id: 45, q: "A more flexible response to future challenges is a disadvantage of risk management.", opts: ["True", "False"], ans: 1 },
+            { id: 46, q: "Investing in the stock exchange may involve the possibility of either gain or loss.", opts: ["True", "False"], ans: 0 },
+            { id: 47, q: "The most important post-loss objective is the survival of the firm.", opts: ["True", "False"], ans: 0 },
+            { id: 48, q: "Positive risks may be enhanced, while negative risks should always be eliminated.", opts: ["True", "False"], ans: 1 },
+            { id: 49, q: "Inflation risk arises when companies fail to meet their obligations to creditors.", opts: ["True", "False"], ans: 1 },
+            { id: 50, q: "Subjective risk is based on measurable variation, while objective risk depends on personal perception.", opts: ["True", "False"], ans: 1 },
+            { id: 51, q: "Dynamic risk is generally more difficult to predict than static risk.", opts: ["True", "False"], ans: 0 },
+            { id: 52, q: "Static risk affects very few individuals, while dynamic risk always affects large numbers.", opts: ["True", "False"], ans: 1 },
+            { id: 53, q: "Speculative risk involves only the possibility of loss and no possibility of gain.", opts: ["True", "False"], ans: 1 },
+            { id: 54, q: "Some external risks, such as market and environmental risks, cannot be completely eliminated.", opts: ["True", "False"], ans: 0 },
+            { id: 55, q: "Risk identification involves identifying risks that an organization may face in the future.", opts: ["True", "False"], ans: 0 },
+            { id: 56, q: "Risk may be either a certain loss or an uncertain loss.", opts: ["True", "False"], ans: 1 },
+            { id: 57, q: "Businesses can always completely control risks that are outside their control.", opts: ["True", "False"], ans: 1 },
+            { id: 58, q: "The risk management process consists of steps that support continual improvement in decision-making.", opts: ["True", "False"], ans: 0 },
+            { id: 59, q: "COVID-19 had a 100% negative risk on society.", opts: ["True", "False"], ans: 1 },
+            { id: 60, q: "Organizational culture includes shared values, attitudes, goals and practices.", opts: ["True", "False"], ans: 0 },
+            { id: 61, q: "Risk culture has no impact on decision-making within an organization.", opts: ["True", "False"], ans: 1 },
+            { id: 62, q: "A strong risk culture ensures that risks and rewards are considered before business decisions are made.", opts: ["True", "False"], ans: 0 },
+            { id: 63, q: "Risk culture is the responsibility of the risk manager only.", opts: ["True", "False"], ans: 1 },
+            { id: 64, q: "A strong risk-aware culture is essential for successful Enterprise Risk Management (ERM).", opts: ["True", "False"], ans: 0 },
+            { id: 65, q: "Poor risk culture may lead to important risks being ignored during decision-making.", opts: ["True", "False"], ans: 0 },
+            { id: 66, q: "Open communication is one of the main characteristics of a good risk culture.", opts: ["True", "False"], ans: 0 },
+            { id: 67, q: "Employees should avoid taking responsibility for risks and controls.", opts: ["True", "False"], ans: 1 },
+            { id: 68, q: "A good risk culture encourages employees to learn more about risk management.", opts: ["True", "False"], ans: 0 },
+            { id: 69, q: "Complacency is a characteristic of good risk culture because employees are satisfied with current performance.", opts: ["True", "False"], ans: 1 },
+            { id: 70, q: "A reactive organization addresses problems only after they become apparent.", opts: ["True", "False"], ans: 0 },
+            { id: 71, q: "Learning from previous mistakes helps organizations improve their risk culture.", opts: ["True", "False"], ans: 0 },
+            { id: 72, q: "Poor reflection means that organizations regularly document and share lessons learned from mistakes.", opts: ["True", "False"], ans: 1 },
+            { id: 73, q: "Giving too much importance to consensus may lead to slower decision-making.", opts: ["True", "False"], ans: 0 },
+            { id: 74, q: "Leadership plays an important role in creating a risk-aware culture.", opts: ["True", "False"], ans: 0 },
+            { id: 75, q: "Measuring and monitoring are important elements in creating a risk-aware culture.", opts: ["True", "False"], ans: 0 },
+            { id: 76, q: "Incentives and rewards should be aligned with the organization's risk management objectives.", opts: ["True", "False"], ans: 0 },
+            { id: 77, q: "Assessing the current organizational climate is the first step in improving risk culture.", opts: ["True", "False"], ans: 0 },
+            { id: 78, q: "Preparing an action plan helps organizations address weaknesses identified through risk assessment.", opts: ["True", "False"], ans: 0 },
+            { id: 79, q: "A strong risk culture encourages employees to hide problems to protect the organization's reputation.", opts: ["True", "False"], ans: 1 },
+            { id: 80, q: "Dynamic risk affects very few individuals, while static risk always affects large numbers.", opts: ["True", "False"], ans: 1 },
+            { id: 81, q: "Which of the following is an example of speculative risk?", opts: ["A house fire", "Investing in the stock market", "A car accident", "Employee injury"], ans: 1 },
+            { id: 82, q: "What does loss frequency measure?", opts: ["The financial value of each loss", "The number of losses during a specific period", "The total number of employees", "The cost of insurance"], ans: 1 },
+            { id: 83, q: "Which of the following is an example of indirect loss?", opts: ["A machine is damaged by fire", "A company loses income because its factory is closed after a fire", "A vehicle is stolen", "A building is destroyed"], ans: 1 },
+            { id: 84, q: "Which risk treatment technique involves shifting the financial consequences of a risk to another party?", opts: ["Avoidance", "Acceptance", "Transfer", "Retention"], ans: 2 },
+            { id: 85, q: "Which of the following is an example of a risk control technique?", opts: ["Installing fire alarms", "Ignoring possible losses", "Increasing unnecessary expenses", "Avoiding risk assessment"], ans: 0 },
+            { id: 86, q: "What is the main purpose of risk identification?", opts: ["To eliminate all business activities", "To identify potential risks that may affect the organization", "To increase the organization's expenses", "To guarantee profits"], ans: 1 },
+            { id: 87, q: "Which of the following is an external factor that may create business risk?", opts: ["Employee skills", "Organizational structure", "Changes in government regulations", "Internal communication"], ans: 2 },
+            { id: 88, q: "What does the term \"risk severity\" refer to?", opts: ["The number of times a loss occurs", "The financial impact or size of a potential loss", "The number of employees exposed to risk", "The probability of making a profit"], ans: 1 },
+            { id: 89, q: "Which of the following is a characteristic of a strong risk-aware culture?", opts: ["Employees hide mistakes", "Managers ignore employee feedback", "Employees take responsibility for risks and controls", "Risks are considered only after problems occur"], ans: 2 },
+            { id: 90, q: "Why should an organization monitor its risk culture?", opts: ["To identify changes and areas that need improvement", "To avoid employee participation", "To eliminate all business decisions", "To reduce communication between departments"], ans: 0 },
+            { id: 91, q: "Risk avoidance involves deciding not to engage in an activity that creates a particular risk.", opts: ["True", "False"], ans: 0 },
+            { id: 92, q: "Loss severity measures how frequently a loss is expected to occur.", opts: ["True", "False"], ans: 1 },
+            { id: 93, q: "Risk transfer means that an organization shifts some of the financial consequences of a risk to another party.", opts: ["True", "False"], ans: 0 },
+            { id: 94, q: "Direct losses are always greater than indirect losses.", opts: ["True", "False"], ans: 1 },
+            { id: 95, q: "Risk assessment helps organizations understand the likelihood and potential impact of risks.", opts: ["True", "False"], ans: 0 },
+            { id: 96, q: "A sample includes every member of the population being studied.", opts: ["True", "False"], ans: 1 },
+            { id: 97, q: "Interviews can help organizations understand employees' opinions and concerns about risks.", opts: ["True", "False"], ans: 0 },
+            { id: 98, q: "A good risk culture encourages employees to report problems openly and honestly.", opts: ["True", "False"], ans: 0 },
+            { id: 99, q: "Excessive agreement among employees may reduce critical thinking and challenge during decision-making.", opts: ["True", "False"], ans: 0 },
+            { id: 100, q: "Creating a risk-aware culture requires leadership commitment and employee involvement.", opts: ["True", "False"], ans: 0 }
+        ];
+
+        /* =========================================================================
+           3. SUBJECTS REGISTRY
            ========================================================================= */
         const subjectsRegistry = {
             economics: {
@@ -1376,6 +1518,7 @@
                 shortName: "Economics",
                 icon: "📈",
                 desc: "بنك المراجعة النهائية الشامل • 161 سؤال MCQ + المقالي والمسائل",
+                browseDesc: "مقالي أو مسائل • استعراض أسئلة MCQ بتلوين الإجابة باللون الأخضر",
                 mcq: economicsMCQ,
                 essays: economicsEssays
             },
@@ -1383,14 +1526,15 @@
                 name: "جينيرال ريسك (General Risk)",
                 shortName: "General Risk",
                 icon: "🛡️",
-                desc: "لسه الدكتورة منزلتش البنك",
-                mcq: [],
+                desc: "بنك المراجعة النهائية • 100 سؤال MCQ وصح/خطأ بالإجابات النموذجية",
+                browseDesc: "استعراض الـ 100 سؤال كاملين مع تحديد الإجابة باللون الأخضر",
+                mcq: generalRiskMCQ,
                 essays: []
             }
         };
 
         /* =========================================================================
-           3. STATE & NAVIGATION
+           4. STATE & NAVIGATION
            ========================================================================= */
         let currentSubjectKey = null;
         let lastReport = [];
@@ -1426,7 +1570,7 @@
         }
 
         function hideAllViews() {
-            ['subjectView', 'entryView', 'emptySubjectView', 'trainingView', 'quizLobbyView', 'sessionView', 'resultsView', 'browserView', 'essayView'].forEach(id => {
+            ['subjectView', 'entryView', 'trainingView', 'quizLobbyView', 'sessionView', 'resultsView', 'browserView', 'essayView'].forEach(id => {
                 document.getElementById(id).classList.add('hidden');
             });
         }
@@ -1450,12 +1594,6 @@
             document.getElementById('headerSub').innerText = sub.desc;
             document.getElementById('changeSubjectBtn').classList.remove('hidden');
 
-            if (sub.mcq.length === 0) {
-                hideAllViews();
-                document.getElementById('emptySubjectView').classList.remove('hidden');
-                return;
-            }
-
             backToModeSelect();
         }
 
@@ -1468,6 +1606,7 @@
             const sub = subjectsRegistry[currentSubjectKey];
             document.getElementById('activeSubjectBadge').innerText = `${sub.icon} ${sub.name}`;
             document.getElementById('entrySubjectDesc').innerText = sub.desc;
+            document.getElementById('browseModeDesc').innerText = sub.browseDesc;
 
             hideAllViews();
             document.getElementById('entryView').classList.remove('hidden');
@@ -1475,8 +1614,22 @@
 
         function openTrainingMode() {
             stopTimers();
+            const sub = subjectsRegistry[currentSubjectKey];
+            if (!sub.essays || sub.essays.length === 0) {
+                openBankBrowser();
+                return;
+            }
             hideAllViews();
             document.getElementById('trainingView').classList.remove('hidden');
+        }
+
+        function goBackFromBrowser() {
+            const sub = subjectsRegistry[currentSubjectKey];
+            if (sub && sub.essays && sub.essays.length > 0) {
+                openTrainingMode();
+            } else {
+                backToModeSelect();
+            }
         }
 
         function openQuizLobby() {
@@ -1485,7 +1638,7 @@
             const stats = loadSubjectStats();
             const wrongs = loadSubjectWrongs();
 
-            document.getElementById('quizBannerTitle').innerText = `🤖 بنك أسئلة ${sub.name}`;
+            document.getElementById('quizBannerTitle').innerText = `${sub.icon} بنك أسئلة ${sub.name}`;
             document.getElementById('totalQsBadge').innerText = sub.mcq.length;
 
             const limitSel = document.getElementById('qLimitSelect');
@@ -1504,7 +1657,7 @@
         }
 
         /* =========================================================================
-           4. PINNED DARK MODE TOGGLE
+           5. DARK MODE TOGGLE
            ========================================================================= */
         function syncThemeButtonUI() {
             const isDark = document.body.getAttribute('data-theme') === 'dark';
@@ -1525,46 +1678,59 @@
         }
 
         /* =========================================================================
-           5. TRAINING SUB-VIEWS (ESSAY & MCQ BROWSER)
+           6. "بصمج من هنا" VIEWS (INLINE GREEN OPTION HIGHLIGHTING)
            ========================================================================= */
         function openBankBrowser() {
             stopTimers();
             const sub = subjectsRegistry[currentSubjectKey];
-            document.getElementById('browserTitle').innerText = `📖 أسئلة MCQ (${sub.mcq.length} سؤال)`;
+            const letters = ["A", "B", "C", "D"];
+            document.getElementById('browserTitle').innerText = `🧠 بصمج من هنا — ${sub.shortName} (${sub.mcq.length} سؤال)`;
+            document.getElementById('browserBackBtn').innerText = (sub.essays && sub.essays.length > 0) ? "← رجوع" : "← رجوع للأوضاع";
+
             document.getElementById('browserListContainer').innerHTML = sub.mcq.map((q, i) => `
                 <div class="essay-card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
                         <span class="q-tag">#${i + 1} • ${q.opts.length === 2 ? 'True / False' : 'MCQ'}</span>
-                        <button class="pill-btn" style="padding:5px 11px; font-size:0.78rem;" onclick="document.getElementById('bAns_${i}').classList.toggle('hidden')">👁️ الإجابة</button>
+                        <button class="pill-btn" style="padding:5px 12px; font-size:0.8rem;" onclick="toggleBrowserAnswer(${i})">👁️ الإجابة</button>
                     </div>
-                    <div style="font-weight:800; margin-bottom:8px; direction:ltr; text-align:left;">${q.q}</div>
-                    <ul style="list-style:none; font-size:0.86rem; color:var(--text-muted); direction:ltr; text-align:left; display:flex; flex-direction:column; gap:4px;">
-                        ${q.opts.map((o, oi) => `<li>${["A", "B", "C", "D"][oi]}) ${o}</li>`).join('')}
+                    <div style="font-weight:800; margin-bottom:12px; direction:ltr; text-align:left; font-size:1.02rem; line-height:1.6;">${q.q}</div>
+                    <ul class="browse-opt-list">
+                        ${q.opts.map((o, oi) => {
+                            const isCorrect = oi === q.ans;
+                            return `
+                                <li class="browse-opt-item ${isCorrect ? 'b-correct-target' : ''}" ${isCorrect ? `id="bCorrectOpt_${i}"` : ''}>
+                                    <span class="opt-badge">${letters[oi]}</span>
+                                    <span style="flex:1;">${o}</span>
+                                    ${isCorrect ? '<span class="ans-check">✅</span>' : ''}
+                                </li>
+                            `;
+                        }).join('')}
                     </ul>
-                    <div id="bAns_${i}" class="hidden" style="margin-top:10px; padding:10px 12px; border-radius:10px; background:var(--success-soft); border:1px solid var(--success); color:var(--success); font-weight:900; direction:ltr; text-align:left; font-size:0.88rem;">
-                        ✅ Correct Answer: ${q.opts[q.ans]}
-                    </div>
                 </div>
             `).join('');
 
             hideAllViews();
             document.getElementById('browserView').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function toggleBrowserAnswer(i) {
+            const el = document.getElementById(`bCorrectOpt_${i}`);
+            if (el) el.classList.toggle('correct-highlight');
         }
 
         function toggleAllBrowserAns(show) {
-            document.querySelectorAll('[id^="bAns_"]').forEach(el => {
-                if (show) el.classList.remove('hidden');
-                else el.classList.add('hidden');
+            document.querySelectorAll('.b-correct-target').forEach(el => {
+                if (show) el.classList.add('correct-highlight');
+                else el.classList.remove('correct-highlight');
             });
         }
 
         function openEssaySection() {
             stopTimers();
             const sub = subjectsRegistry[currentSubjectKey];
-            if (!sub.essays || sub.essays.length === 0) {
-                alert("لا توجد أسئلة مقالية مسجلة لهذه المادة حالياً.");
-                return;
-            }
+            if (!sub.essays || sub.essays.length === 0) return;
+
             document.getElementById('essayListContainer').innerHTML = sub.essays.map((item, i) => `
                 <div class="essay-card">
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
@@ -1590,7 +1756,7 @@
         }
 
         /* =========================================================================
-           6. QUIZ ENGINE
+           7. TEST ENGINE ("اختبر نفسك")
            ========================================================================= */
         function formatMMSS(sec) {
             const s = Math.max(0, Math.floor(sec));
@@ -1817,7 +1983,7 @@
         }
 
         /* =========================================================================
-           7. RESULTS REPORT
+           8. RESULTS REPORT
            ========================================================================= */
         function finishSession(timeUp) {
             stopTimers();
@@ -1836,7 +2002,7 @@
             document.getElementById('resTotalTime').innerText = formatMMSS(totalElapsed);
             document.getElementById('resAvgTime').innerText = `${avg} ث`;
 
-            document.getElementById('resTitle').innerText = timeUp ? "⏰ انتهى الوقت! تقريرك الكامل:" : (pct >= 80 ? "🏆 أداء ممتاز!" : "📊 نتيجة الكويز");
+            document.getElementById('resTitle').innerText = timeUp ? "⏰ انتهى الوقت! تقريرك الكامل:" : (pct >= 80 ? "🏆 أداء ممتاز!" : "📊 نتيجة الاختبار");
             document.getElementById('resSub').innerText = `أجبت على ${list.length} سؤال بمتوسط سرعة ${avg} ثانية للسؤال.`;
 
             const retryBtn = document.getElementById('retryWrongBtn');
