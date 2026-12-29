@@ -871,7 +871,7 @@
                         <button class="entry-big-btn primary-card-btn" onclick="openQuizLobby()">
                             <span class="entry-btn-icon">🎯</span>
                             <span class="entry-btn-title">وضع اختبر نفسك</span>
-                            <span class="entry-btn-desc">اختبار على كامل البنك + ترتيبك وسط صحابك</span>
+                            <span class="entry-btn-desc">اختبار تراكمي بالصفحات أو كامل البنك + ترتيبك وسط صحابك</span>
                         </button>
                     </div>
                 </div>
@@ -900,14 +900,14 @@
             <!-- VIEW 3: QUIZ LOBBY -->
             <div id="quizLobbyView" class="hidden">
                 <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
-                    <span style="font-weight: 900; color: var(--primary); font-size: 1.08rem;">🎯 وضع اختبر نفسك — جميع أسئلة المادة</span>
+                    <span style="font-weight: 900; color: var(--primary); font-size: 1.08rem;">🎯 وضع اختبر نفسك — اختبر بالصفحات أو كامل البنك</span>
                     <button class="pill-btn" onclick="backToModeSelect()">← رجوع</button>
                 </div>
                 <div class="stats-banner">
                     <div class="stats-top-row">
                         <div>
                             <div style="font-size: 1.1rem; font-weight: 900;" id="quizBannerTitle">🤖 بنك الأسئلة</div>
-                            <div style="font-size: 0.82rem; opacity: 0.92;">الاختبار على جميع الأسئلة دفعة واحدة: <strong id="totalQsBadge">0</strong> سؤال</div>
+                            <div style="font-size: 0.82rem; opacity: 0.92;">إجمالي أسئلة المادة: <strong id="totalQsBadge">0</strong> سؤال</div>
                             <div class="player-badge-row">
                                 <span class="player-pill">👤 المتسابق: <strong id="activePlayerName">—</strong></span>
                                 <button class="edit-name-btn" onclick="openNameModal(true)">✏️ تغيير الاسم</button>
@@ -927,7 +927,23 @@
                     </div>
                 </div>
                 <div class="settings-row">
-                    <span class="full-bank-pill" id="fullBankNote">📋 الاختبار يشمل كل الأسئلة مرة واحدة</span>
+                    <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                        <span class="full-bank-pill" id="fullBankNote">📋 عدد أسئلة الاختبار الحالي:</span>
+                        <select id="pageLimitSelect" class="pill-btn" style="padding: 8px 14px; font-weight: 800;" onchange="updatePageLimitNote()">
+                            <option value="all">كل البنك كامل (161 سؤال)</option>
+                            <option value="1">الصفحة 1 فقط (15 سؤال)</option>
+                            <option value="2">أول صفحتين (30 سؤال)</option>
+                            <option value="3">أول 3 صفحات (45 سؤال)</option>
+                            <option value="4">أول 4 صفحات (60 سؤال)</option>
+                            <option value="5">أول 5 صفحات (75 سؤال)</option>
+                            <option value="6">أول 6 صفحات (90 سؤال)</option>
+                            <option value="7">أول 7 صفحات (105 سؤال)</option>
+                            <option value="8">أول 8 صفحات (120 سؤال)</option>
+                            <option value="9">أول 9 صفحات (135 سؤال)</option>
+                            <option value="10">أول 10 صفحات (150 سؤال)</option>
+                            <option value="11">أول 11 صفحة (161 سؤال)</option>
+                        </select>
+                    </div>
                     <label style="display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.88rem; cursor: pointer;">
                         <input type="checkbox" id="shuffleCheck" checked style="width: 18px; height: 18px; accent-color: var(--primary);">
                         🔀 ترتيب عشوائي للأسئلة
@@ -937,11 +953,11 @@
                 <div class="modes-grid">
                     <button class="mode-card" onclick="startSession('training')">
                         <div class="mode-title"><span>🎓 اختبار تفاعلي بتصحيح فوري</span><span>←</span></div>
-                        <div class="mode-desc">على كامل البنك بدون ضغط وقت؛ يعرض الإجابة فوراً ويسجّل نتيجتك وترتيبك في اللوحة.</div>
+                        <div class="mode-desc">يعرض الإجابة فوراً بعد كل سؤال؛ مناسب جداً للحفظ التراكمي بالصفحات.</div>
                     </button>
                     <button class="mode-card accent" onclick="startSession('timed_exam')">
                         <div class="mode-title"><span>📝 امتحان شامل بوقت كلي</span><span>←</span></div>
-                        <div class="mode-desc">محاكاة امتحان الفاينل على كل الأسئلة بوقت إجمالي وتقرير درجات وترتيبك وسط صحابك.</div>
+                        <div class="mode-desc">محاكاة امتحان الفاينل بوقت إجمالي وتقرير درجات وترتيبك وسط صحابك عند اختيار كل البنك.</div>
                     </button>
                     <button class="mode-card" onclick="startSession('wrong_review')">
                         <div class="mode-title"><span>🔁 اختبرني في أخطائي (<span id="wrongModeBadge">0</span>)</span><span>←</span></div>
@@ -1108,6 +1124,7 @@
     <script>
         const FIREBASE_DB_URL = "https://zezo-4674b-default-rtdb.firebaseio.com";
         const BOT_ROTATION_MINUTES = 2;
+        const QUESTIONS_PER_PAGE = 15;
 
         const VIRTUAL_BOTS_CONFIG = {
             economics: [
@@ -1644,6 +1661,23 @@
         function isBetterEntry(candidate, existing) { if (!existing) return true; if ((candidate.correct || 0) > (existing.correct || 0)) return true; if ((candidate.correct || 0) === (existing.correct || 0) && (candidate.totalTimeSec || Infinity) < (existing.totalTimeSec || Infinity)) return true; return false; }
         function buildMergedList(subKey, realMap) { const realEntries = Object.values(realMap || {}).filter(x => x && typeof x === 'object' && x.name && !x.isBot); return sortLeaderboardEntries([...realEntries, ...generateVirtualBots(subKey)]); }
 
+        function getSelectedQuestionPool(sub) {
+            const sel = document.getElementById('pageLimitSelect');
+            if (!sel || sel.value === 'all' || currentSubjectKey !== 'economics') {
+                return [...sub.mcq];
+            }
+            const pages = parseInt(sel.value, 10);
+            const limit = Math.min(sub.mcq.length, pages * QUESTIONS_PER_PAGE);
+            return sub.mcq.slice(0, limit);
+        }
+
+        function updatePageLimitNote() {
+            const sub = subjectsRegistry[currentSubjectKey];
+            if (!sub) return;
+            const pool = getSelectedQuestionPool(sub);
+            document.getElementById('fullBankNote').innerText = `📋 عدد أسئلة الاختبار الحالي: (${pool.length} سؤال)`;
+        }
+
         async function fetchLeaderboard(subKey) {
             const localMap = loadLocalLeaderboardMap(subKey);
             if (!hasCloudDb()) { isCloudActive = false; const list = buildMergedList(subKey, localMap); cachedLeaderboards[subKey] = list; lastBotBucket = getCurrentBotBucket(); updateSyncBadges(); return { list, map: localMap }; }
@@ -1747,7 +1781,10 @@
             if (!skipHistory && history.state && (history.state.view === 'resultsView' || history.state.view === 'sessionView' || history.state.view === 'leaderboardView')) { history.back(); return; }
             stopTimers(); const sub = subjectsRegistry[currentSubjectKey], stats = loadSubjectStats(), wrongs = loadSubjectWrongs();
             document.getElementById('quizBannerTitle').innerText = `${sub.icon} بنك أسئلة ${sub.name}`; document.getElementById('totalQsBadge').innerText = sub.mcq.length;
-            document.getElementById('fullBankNote').innerText = `📋 الاختبار يشمل كل الأسئلة مرة واحدة (${sub.mcq.length} سؤال)`; document.getElementById('activePlayerName').innerText = getPlayerName() || "—";
+            const sel = document.getElementById('pageLimitSelect');
+            if (sel) sel.classList.toggle('hidden', currentSubjectKey !== 'economics');
+            updatePageLimitNote();
+            document.getElementById('activePlayerName').innerText = getPlayerName() || "—";
             document.getElementById('statSolved').innerText = stats.solved; document.getElementById('statAcc').innerText = `${stats.solved > 0 ? Math.round((stats.correct / stats.solved) * 100) : 0}%`;
             document.getElementById('statAvg').innerText = `${stats.solved > 0 ? (stats.timeSec / stats.solved).toFixed(1) : 0}ث`; document.getElementById('statWrong').innerText = wrongs.length; document.getElementById('wrongModeBadge').innerText = wrongs.length;
             updateLobbyRankChip(buildMergedList(currentSubjectKey, loadLocalLeaderboardMap(currentSubjectKey)));
@@ -1833,7 +1870,7 @@
         function startSession(mode, overrideQs = null) {
             if (!getPlayerName()) { openNameModal(false, () => startSession(mode, overrideQs)); return; }
             stopTimers(); const sub = subjectsRegistry[currentSubjectKey], wrongIds = loadSubjectWrongs();
-            let pool = overrideQs ? [...overrideQs] : (mode === 'wrong_review' ? sub.mcq.filter(q => wrongIds.includes(q.id)) : [...sub.mcq]);
+            let pool = overrideQs ? [...overrideQs] : (mode === 'wrong_review' ? sub.mcq.filter(q => wrongIds.includes(q.id)) : getSelectedQuestionPool(sub));
             if (pool.length === 0) { alert("ممتاز! لا توجد أخطاء مسجلة حالياً للمراجعة 🎉"); return; }
             if (document.getElementById('shuffleCheck').checked) pool = shuffleArr(pool);
             session = { mode, questions: pool, idx: 0, answers: [], streak: 0, qStart: Date.now(), sStart: Date.now(), qTimer: null, sTimer: null, nextTimer: null, totalRemSec: Math.max(180, pool.length * 35), answered: false };
@@ -1898,7 +1935,9 @@
         function stopTimers() { if (session.qTimer) { clearInterval(session.qTimer); session.qTimer = null; } if (session.sTimer) { clearInterval(session.sTimer); session.sTimer = null; } if (session.nextTimer) { clearTimeout(session.nextTimer); session.nextTimer = null; } if (lbAutoTimer) { clearInterval(lbAutoTimer); lbAutoTimer = null; } }
 
         async function finishSession(timeUp) {
-            stopTimers(); const isFullContest = (session.mode === 'training' || session.mode === 'timed_exam');
+            stopTimers();
+            const isFullBankSelected = (currentSubjectKey !== 'economics') || (document.getElementById('pageLimitSelect')?.value === 'all');
+            const isFullContest = (session.mode === 'training' || session.mode === 'timed_exam') && isFullBankSelected;
             const totalElapsed = Math.max(1, Math.round((Date.now() - session.sStart) / 1000)), list = session.answers;
             const totalDenom = isFullContest ? session.questions.length : (list.length || 1), okCount = list.filter(a => a.isOk).length;
             const pct = Math.round((okCount / totalDenom) * 100), avg = list.length > 0 ? Number((list.reduce((s, a) => s + a.sec, 0) / list.length).toFixed(1)) : 0;
@@ -1909,7 +1948,13 @@
             document.getElementById('resSub').innerText = isFullContest && list.length < totalDenom ? `أجبت على ${list.length} من أصل ${totalDenom} سؤال بمتوسط سرعة ${avg} ثانية للسؤال.` : `أجبت على ${list.length} سؤال بمتوسط سرعة ${avg} ثانية للسؤال.`;
             document.getElementById('retryWrongBtn').classList.toggle('hidden', list.length - okCount === 0);
             const bannerEl = document.getElementById('resRankBanner');
-            bannerEl.innerText = isFullContest ? "⏳ جاري تحديث الترتيب وحساب مركزك..." : "🔁 دي جلسة مراجعة للأخطاء فقط — لا تغيّر ترتيبك في لوحة الصدارة.";
+            if (isFullContest) {
+                bannerEl.innerText = "⏳ جاري تحديث الترتيب وحساب مركزك...";
+            } else if (session.mode === 'wrong_review') {
+                bannerEl.innerText = "🔁 دي جلسة مراجعة للأخطاء فقط — لا تغيّر ترتيبك في لوحة الصدارة.";
+            } else {
+                bannerEl.innerText = "📚 ده اختبار جزئي بالصفحات للتدريب التراكمي — لا يغيّر ترتيبك في لوحة الصدارة (للمنافسة اختار كل البنك كامل).";
+            }
             lastReport = list; renderReview('all'); hideAllViews(); document.getElementById('resultsView').classList.remove('hidden'); window.scrollTo(0, 0); replaceView('resultsView');
             const subKey = currentSubjectKey, { list: existingList, map: existingMap } = await fetchLeaderboard(subKey);
             if (isFullContest && list.length > 0) {
